@@ -1,0 +1,29 @@
+---
+import Base from '../layouts/Base.astro';
+import { getCollection } from 'astro:content';
+import { LINKS } from '../config';
+import { linkAtivo } from '../lib/util';
+const videos = (await getCollection('videos')).sort((a, b) => b.data.data.valueOf() - a.data.data.valueOf());
+const canal = linkAtivo(LINKS.youtube) ? LINKS.youtube : '#';
+---
+<Base titulo="Vídeos" descricao="Vídeos sobre estratégia, gestão e liderança no canal do YouTube de Marcelo Pinheiro.">
+  <section class="secao">
+    <div class="container">
+      <div class="cabeca-secao">
+        <div><span class="sobretitulo">YouTube</span><h1>Vídeos</h1><p class="lead" style="margin:0">Conversas, aulas e análises em vídeo.</p></div>
+        <a class="btn btn-ouro" href={canal} target="_blank" rel="noopener">Inscrever-se no canal</a>
+      </div>
+      {videos.length
+        ? <div class="grade">{videos.map((v) => (
+            <div>
+              <a class="video" href={`https://www.youtube.com/watch?v=${v.data.youtubeId}`} target="_blank" rel="noopener" aria-label={`Assistir: ${v.data.titulo}`}>
+                <img src={`https://i.ytimg.com/vi/${v.data.youtubeId}/hqdefault.jpg`} alt="" loading="lazy" />
+                <span class="play"><span>▶</span></span>
+              </a>
+              <h3 style="margin-top:12px">{v.data.titulo}</h3>
+              {v.data.resumo && <p style="color:var(--texto-2); font-size:.95rem">{v.data.resumo}</p>}
+            </div>))}</div>
+        : <div class="vazio">Os vídeos em destaque do canal aparecerão aqui.</div>}
+    </div>
+  </section>
+</Base>

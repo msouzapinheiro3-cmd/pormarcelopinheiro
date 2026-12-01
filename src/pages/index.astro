@@ -1,0 +1,95 @@
+---
+import Base from '../layouts/Base.astro';
+import CardArtigo from '../components/CardArtigo.astro';
+import Chamada from '../components/Chamada.astro';
+import Foto from '../components/Foto.astro';
+import { getCollection } from 'astro:content';
+import { artigosPublicados } from '../lib/artigos';
+import { SITE, CATEGORIAS } from '../config';
+import { url } from '../lib/util';
+
+const artigos = await artigosPublicados();
+const destaque = artigos.find((a) => a.data.destaque) ?? artigos[0];
+const recentes = artigos.filter((a) => a.id !== destaque?.id).slice(0, 4);
+const leituras = (await getCollection('leituras')).slice(0, 3);
+const podcasts = (await getCollection('podcasts')).slice(0, 2);
+---
+<Base>
+  <section class="hero">
+    <div class="container hero-grid">
+      <div>
+        <span class="sobretitulo">Estratégia · Gestão · Liderança</span>
+        <h1>Clareza estratégica para quem <em>decide</em> e lidera.</h1>
+        <p class="lead">Análises de negócios, tendências e estratégias para empresários e líderes que querem transformar conhecimento em resultado concreto.</p>
+        <div class="acoes">
+          <a class="btn btn-ouro" href={url('artigos')}>Ler os artigos</a>
+          <a class="btn btn-linha" href={url('newsletter')}>Assinar a newsletter</a>
+        </div>
+      </div>
+      <aside class="cartao-autor">
+        <Foto />
+        <h3>{SITE.nome}</h3>
+        <p>{SITE.minibio}</p>
+        <div class="selos">
+          <span class="selo">+25 anos de experiência</span>
+          <span class="selo">Método A.R.R.O.C.H.A.®</span>
+          <span class="selo">Estratégos Clube Premium</span>
+        </div>
+      </aside>
+    </div>
+  </section>
+
+  <section class="secao">
+    <div class="container">
+      <div class="cabeca-secao">
+        <div><span class="sobretitulo">Publicações recentes</span><h2>Artigos e análises</h2></div>
+        <a class="link-seta" href={url('artigos')}>Ver todos</a>
+      </div>
+      <div class="grade">
+        {destaque && <CardArtigo artigo={destaque} destaque />}
+        {recentes.map((a) => <CardArtigo artigo={a} />)}
+      </div>
+    </div>
+  </section>
+
+  <section class="secao secao-alt">
+    <div class="container">
+      <div class="cabeca-secao"><div><span class="sobretitulo">Explore por tema</span><h2>Do que falamos aqui</h2></div></div>
+      <div class="grade">
+        {CATEGORIAS.map((c) => (
+          <a class="card" href={url(`categorias/${c.slug}`)} style="text-decoration:none">
+            <h3>{c.nome}</h3>
+            <p>{c.descricao}</p>
+          </a>
+        ))}
+      </div>
+    </div>
+  </section>
+
+  <section class="secao">
+    <div class="container"><Chamada /></div>
+  </section>
+
+  <section class="secao secao-alt">
+    <div class="container">
+      <div class="grade grade-2" style="gap:48px">
+        <div>
+          <div class="cabeca-secao"><div><span class="sobretitulo">Estante</span><h2>Leituras recomendadas</h2></div><a class="link-seta" href={url('leituras')}>Todas</a></div>
+          <div style="display:grid; gap:14px">
+            {leituras.map((l) => (
+              <div class="recomendacao"><h3>{l.data.titulo}</h3><div class="autor">{l.data.autor} · {l.data.tema}</div><p class="porque">{l.data.porque}</p></div>
+            ))}
+          </div>
+        </div>
+        <div>
+          <div class="cabeca-secao"><div><span class="sobretitulo">Para ouvir</span><h2>Podcasts</h2></div><a class="link-seta" href={url('podcasts')}>Todos</a></div>
+          <div style="display:grid; gap:14px">
+            {podcasts.map((p) => (
+              <div class="recomendacao podcast"><h3>{p.data.nome}</h3><div class="autor">{p.data.tema}</div><p class="porque">{p.data.porque}</p></div>
+            ))}
+          </div>
+        </div>
+      </div>
+    </div>
+  </section>
+</Base>

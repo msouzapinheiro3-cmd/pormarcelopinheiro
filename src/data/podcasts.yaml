@@ -1,0 +1,24 @@
+# =====================================================================
+#  PODCASTS RECOMENDADOS
+#  Copie um bloco, mude o "id" e preencha. "link" é opcional.
+# =====================================================================
+
+- id: hbr-ideacast
+  nome: HBR IdeaCast
+  tema: Gestão e liderança (em inglês)
+  porque: Entrevistas curtas com pesquisadores e executivos sobre os temas que a Harvard Business Review está discutindo.
+
+- id: masters-of-scale
+  nome: Masters of Scale
+  tema: Crescimento de empresas (em inglês)
+  porque: Histórias de fundadores sobre como escalar negócios, com lições práticas em cada episódio.
+
+- id: cafe-da-manha
+  nome: Café da Manhã (Folha de S.Paulo)
+  tema: Notícias e contexto
+  porque: Um bom jeito de começar o dia entendendo o contexto econômico e político que afeta os negócios no Brasil.
+
+- id: o-assunto
+  nome: O Assunto (g1)
+  tema: Notícias e contexto
+  porque: Um tema por episódio, explicado com profundidade. Útil para enxergar o cenário além da manchete.

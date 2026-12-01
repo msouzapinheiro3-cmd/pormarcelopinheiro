@@ -1,0 +1,97 @@
+---
+import '../styles/global.css';
+import { SITE, MENU, LINKS, CATEGORIAS } from '../config';
+import { url, linkAtivo } from '../lib/util';
+
+interface Props { titulo?: string; descricao?: string; tipo?: 'website' | 'article'; }
+const { titulo, descricao = SITE.descricao, tipo = 'website' } = Astro.props;
+const tituloFinal = titulo ? `${titulo} | ${SITE.nome}` : SITE.titulo;
+const canonico = new URL(Astro.url.pathname, Astro.site);
+const caminho = Astro.url.pathname.replace(import.meta.env.BASE_URL.replace(/\/$/, ''), '');
+const redes = [
+  { nome: 'Newsletter no LinkedIn', href: LINKS.newsletterLinkedin },
+  { nome: 'LinkedIn', href: LINKS.linkedin },
+  { nome: 'YouTube', href: LINKS.youtube },
+  { nome: 'Instagram', href: LINKS.instagram },
+  { nome: 'E-mail', href: LINKS.email },
+];
+---
+<!doctype html>
+<html lang="pt-BR">
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1" />
+  <title>{tituloFinal}</title>
+  <meta name="description" content={descricao} />
+  <link rel="canonical" href={canonico} />
+  <meta property="og:type" content={tipo} />
+  <meta property="og:locale" content="pt_BR" />
+  <meta property="og:site_name" content={SITE.marca} />
+  <meta property="og:title" content={tituloFinal} />
+  <meta property="og:description" content={descricao} />
+  <meta property="og:url" content={canonico} />
+  <meta name="twitter:card" content="summary_large_image" />
+  <link rel="icon" href={url('favicon.svg')} type="image/svg+xml" />
+  <link rel="alternate" type="application/rss+xml" title={SITE.marca} href={url('rss.xml')} />
+  <link rel="sitemap" href={url('sitemap-index.xml')} />
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Fraunces:ital,opsz,wght@0,9..144,400;0,9..144,600;1,9..144,400;1,9..144,500&family=Inter:wght@400;500;600;700&display=swap" rel="stylesheet" />
+</head>
+<body>
+  <header class="topo">
+    <div class="container">
+      <a class="logo" href={url()}>Marcelo Pinheiro <span>blog</span></a>
+      <button class="menu-botao" aria-label="Abrir menu" aria-expanded="false" id="menu-botao">☰</button>
+      <nav class="menu" id="menu" aria-label="Principal">
+        {MENU.map((m) => (
+          <a href={url(m.href)} aria-current={caminho.startsWith('/' + m.href) ? 'page' : undefined}>{m.label}</a>
+        ))}
+      </nav>
+    </div>
+  </header>
+
+  <main><slot /></main>
+
+  <footer class="rodape">
+    <div class="container">
+      <div class="rodape-grid">
+        <div>
+          <a class="logo" href={url()}>Marcelo Pinheiro</a>
+          <p style="margin-top:12px; max-width: 420px;">{SITE.minibio}</p>
+        </div>
+        <div>
+          <h4>Conteúdo</h4>
+          <ul>
+            {CATEGORIAS.map((c) => <li><a href={url(`categorias/${c.slug}`)}>{c.nome}</a></li>)}
+            <li><a href={url('rss.xml')}>Feed RSS</a></li>
+          </ul>
+        </div>
+        <div>
+          <h4>Acompanhe</h4>
+          <ul>
+            {redes.map((r) => (
+              <li>{linkAtivo(r.href)
+                ? <a href={r.href} target="_blank" rel="noopener">{r.nome}</a>
+                : <span class="pendente" title="Link ainda não configurado">{r.nome}</span>}</li>
+            ))}
+          </ul>
+        </div>
+      </div>
+      <div class="final">
+        <span>© {new Date().getFullYear()} {SITE.nome}. A.R.R.O.C.H.A.® é marca registrada.</span>
+        <span>{SITE.dominio}</span>
+      </div>
+    </div>
+  </footer>
+
+  <script>
+    const b = document.getElementById('menu-botao');
+    const m = document.getElementById('menu');
+    b?.addEventListener('click', () => {
+      const aberto = m?.classList.toggle('aberto');
+      b.setAttribute('aria-expanded', String(!!aberto));
+    });
+  </script>
+</body>
+</html>

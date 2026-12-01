@@ -1,0 +1,24 @@
+---
+import Base from '../layouts/Base.astro';
+import { getCollection } from 'astro:content';
+const podcasts = await getCollection('podcasts');
+---
+<Base titulo="Podcasts recomendados" descricao="Podcasts recomendados sobre negócios, gestão, liderança e contexto econômico.">
+  <section class="secao">
+    <div class="container">
+      <span class="sobretitulo">Para ouvir</span>
+      <h1>Podcasts recomendados</h1>
+      <p class="lead">Para aproveitar o trânsito, o treino ou a caminhada aprendendo algo útil.</p>
+      <div class="grade grade-2" style="margin-top:32px">
+        {podcasts.map((p) => (
+          <div class="recomendacao podcast">
+            <h3>{p.data.nome}</h3>
+            <div class="autor">{p.data.tema}</div>
+            <p class="porque">{p.data.porque}</p>
+            {p.data.link && <p style="margin-top:10px"><a class="link-seta" href={p.data.link} target="_blank" rel="noopener">Ouvir</a></p>}
+          </div>
+        ))}
+      </div>
+    </div>
+  </section>
+</Base>

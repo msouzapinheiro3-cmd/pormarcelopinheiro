@@ -1,0 +1,11 @@
+---
+import Base from '../layouts/Base.astro';
+import { url } from '../lib/util';
+---
+<Base titulo="Página não encontrada">
+  <section class="secao"><div class="container estreito" style="text-align:center">
+    <h1>Página não encontrada</h1>
+    <p class="lead">O conteúdo que você procura mudou de lugar ou não existe mais.</p>
+    <a class="btn btn-ouro" href={url()}>Voltar ao início</a>
+  </div></section>
+</Base>

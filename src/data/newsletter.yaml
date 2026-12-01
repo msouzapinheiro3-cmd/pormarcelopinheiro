@@ -1,0 +1,12 @@
+# =====================================================================
+#  EDIÇÕES DA NEWSLETTER DO LINKEDIN
+#  Cada nova edição: apague os colchetes [] (só na primeira vez) e
+#  adicione um bloco como o modelo abaixo (sem o # na frente):
+#
+# - id: edicao-1
+#   titulo: Título da edição
+#   data: 2026-12-01
+#   resumo: Do que a edição trata, em uma ou duas frases.
+#   link: https://www.linkedin.com/pulse/...
+# =====================================================================
+[]

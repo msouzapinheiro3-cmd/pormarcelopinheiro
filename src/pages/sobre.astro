@@ -1,0 +1,40 @@
+---
+import Base from '../layouts/Base.astro';
+import Foto from '../components/Foto.astro';
+import Chamada from '../components/Chamada.astro';
+import { SITE, LINKS } from '../config';
+import { linkAtivo } from '../lib/util';
+// Esta página é a semente do site institucional (trajetória, portfólio e resultados virão depois).
+const contato = linkAtivo(LINKS.whatsapp) ? LINKS.whatsapp : linkAtivo(LINKS.email) ? LINKS.email : '#';
+---
+<Base titulo="Sobre" descricao={SITE.minibio}>
+  <section class="hero">
+    <div class="container hero-grid">
+      <div>
+        <span class="sobretitulo">Sobre</span>
+        <h1>{SITE.nome}</h1>
+        <p class="lead">{SITE.minibio}</p>
+        <p>Atua ajudando executivos, empresários e profissionais em posições de liderança a conquistarem clareza estratégica, fortalecerem sua autoridade, melhorarem sua comunicação, desenvolverem equipes e transformarem conhecimento em resultados concretos.</p>
+        <div class="acoes"><a class="btn btn-ouro" href={contato} target="_blank" rel="noopener">Fale comigo sobre mentoria</a></div>
+      </div>
+      <aside class="cartao-autor">
+        <Foto />
+        <h3>Como posso ajudar</h3>
+        <div class="selos" style="flex-direction:column; align-items:flex-start">
+          <span class="selo">Mentoria para empresários</span>
+          <span class="selo">Consultoria empresarial</span>
+          <span class="selo">Palestras e treinamentos</span>
+          <span class="selo">Formação de líderes</span>
+        </div>
+      </aside>
+    </div>
+  </section>
+  <section class="secao secao-alt">
+    <div class="container grade" style="grid-template-columns: repeat(3,1fr)">
+      <div class="card"><span class="etiqueta">Método</span><h3>A.R.R.O.C.H.A.®</h3><p>Método próprio com foco em alta performance, gestão inteligente, posicionamento profissional e desenvolvimento de lideranças.</p></div>
+      <div class="card"><span class="etiqueta">Comunidade</span><h3>Estratégos Clube Premium</h3><p>Ambiente de troca, aprendizado e crescimento para empresários e líderes.</p></div>
+      <div class="card"><span class="etiqueta">Experiência</span><h3>+25 anos</h3><p>Em liderança, estratégia, desenvolvimento de negócios e formação de líderes, também como professor universitário e palestrante.</p></div>
+    </div>
+  </section>
+  <section class="secao"><div class="container"><Chamada /></div></section>
+</Base>

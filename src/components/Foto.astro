@@ -1,0 +1,8 @@
+---
+import { SITE } from '../config';
+import { url } from '../lib/util';
+const { classe = 'foto' } = Astro.props;
+---
+{SITE.foto
+  ? <img class={classe} src={url(SITE.foto)} alt={SITE.nome} width="84" height="84" />
+  : <div class={classe} aria-hidden="true">MP</div>}

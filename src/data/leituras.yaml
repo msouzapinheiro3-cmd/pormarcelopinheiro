@@ -1,0 +1,41 @@
+# =====================================================================
+#  RECOMENDAÇÕES DE LEITURA
+#  Para adicionar um livro, copie um bloco abaixo, mude o "id" (único,
+#  sem espaços) e preencha. "link" é opcional (ex.: página na Amazon).
+# =====================================================================
+
+- id: boa-estrategia-ma-estrategia
+  titulo: Boa Estratégia, Má Estratégia
+  autor: Richard Rumelt
+  tema: Estratégia
+  porque: Separa estratégia de verdade de metas genéricas e slogans. Leitura obrigatória para quem precisa decidir onde a empresa NÃO vai jogar.
+
+- id: o-gestor-eficaz
+  titulo: O Gestor Eficaz
+  autor: Peter Drucker
+  tema: Gestão
+  porque: Um clássico sobre o que realmente produz resultado no dia a dia de quem lidera. Curto, direto e atual.
+
+- id: empresas-feitas-para-vencer
+  titulo: Empresas Feitas para Vencer
+  autor: Jim Collins
+  tema: Liderança
+  porque: Mostra o papel da disciplina, das pessoas certas e da liderança humilde e determinada na virada de uma empresa boa para excelente.
+
+- id: oceano-azul
+  titulo: A Estratégia do Oceano Azul
+  autor: W. Chan Kim e Renée Mauborgne
+  tema: Posicionamento
+  porque: Ajuda o empresário a sair da guerra de preços e criar um espaço de mercado próprio.
+
+- id: os-5-desafios-das-equipes
+  titulo: Os 5 Desafios das Equipes
+  autor: Patrick Lencioni
+  tema: Equipes
+  porque: Em formato de fábula, explica por que times travam — e o que o líder precisa construir primeiro, a confiança.
+
+- id: gestao-alta-performance
+  titulo: Gestão de Alta Performance
+  autor: Andrew S. Grove
+  tema: Alta performance
+  porque: O manual de gestão de quem dirigiu a Intel. Excelente sobre reuniões, indicadores e alavancagem do gestor.

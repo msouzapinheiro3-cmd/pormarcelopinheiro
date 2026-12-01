@@ -1,0 +1,22 @@
+---
+import Base from '../../layouts/Base.astro';
+import CardArtigo from '../../components/CardArtigo.astro';
+import { artigosPublicados } from '../../lib/artigos';
+import { CATEGORIAS } from '../../config';
+import { url } from '../../lib/util';
+const artigos = await artigosPublicados();
+---
+<Base titulo="Artigos" descricao="Todos os artigos e análises sobre estratégia, gestão, liderança e tendências de negócios.">
+  <section class="secao">
+    <div class="container">
+      <span class="sobretitulo">Blog</span>
+      <h1>Artigos e análises</h1>
+      <p class="lead">Estratégia, gestão, liderança e tendências, com o olhar de quem acompanha empresários na prática.</p>
+      <nav class="filtros" aria-label="Categorias">
+        <a href={url('artigos')} aria-current="page">Todos</a>
+        {CATEGORIAS.map((c) => <a href={url(`categorias/${c.slug}`)}>{c.nome}</a>)}
+      </nav>
+      <div class="grade">{artigos.map((a) => <CardArtigo artigo={a} />)}</div>
+    </div>
+  </section>
+</Base>

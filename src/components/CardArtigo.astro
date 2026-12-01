@@ -1,0 +1,13 @@
+---
+import type { CollectionEntry } from 'astro:content';
+import { url, dataBR, nomeCategoria, tempoLeitura } from '../lib/util';
+interface Props { artigo: CollectionEntry<'artigos'>; destaque?: boolean; }
+const { artigo, destaque = false } = Astro.props;
+const d = artigo.data;
+---
+<article class:list={['card', { 'card-destaque': destaque }]}>
+  <a class="etiqueta" href={url(`categorias/${d.categoria}`)}>{nomeCategoria(d.categoria)}</a>
+  <h3><a href={url(`artigos/${artigo.id}`)}>{d.titulo}</a></h3>
+  <p>{d.resumo}</p>
+  <div class="meta"><time datetime={d.data.toISOString()}>{dataBR(d.data)}</time> · <span>{tempoLeitura(artigo.body)}</span></div>
+</article>

@@ -1,0 +1,13 @@
+# =====================================================================
+#  VÍDEOS DO YOUTUBE EM DESTAQUE
+#  O "youtubeId" é o código que aparece no endereço do vídeo:
+#  https://www.youtube.com/watch?v=ESTE_CODIGO
+#  Apague os colchetes [] e use o modelo abaixo (sem o # na frente):
+#
+# - id: video-1
+#   titulo: Título do vídeo
+#   youtubeId: ESTE_CODIGO
+#   data: 2026-12-01
+#   resumo: Uma frase sobre o vídeo.
+# =====================================================================
+[]

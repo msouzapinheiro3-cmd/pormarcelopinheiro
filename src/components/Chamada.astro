@@ -1,0 +1,17 @@
+---
+import { LINKS } from '../config';
+import { linkAtivo } from '../lib/util';
+const nl = linkAtivo(LINKS.newsletterLinkedin) ? LINKS.newsletterLinkedin : undefined;
+const yt = linkAtivo(LINKS.youtube) ? LINKS.youtube : undefined;
+---
+<div class="chamada">
+  <div>
+    <span class="sobretitulo">Toda semana</span>
+    <h2>Estratégia que cabe na agenda do empresário</h2>
+    <p style="margin:0">Assine a newsletter no LinkedIn e receba análises práticas sobre gestão, liderança e tendências, direto no seu feed e e-mail.</p>
+  </div>
+  <div class="acoes">
+    <a class="btn btn-ouro" href={nl ?? '#'} target={nl ? '_blank' : undefined} rel="noopener">Assinar a newsletter</a>
+    <a class="btn btn-linha" style="color:#fff" href={yt ?? '#'} target={yt ? '_blank' : undefined} rel="noopener">Canal no YouTube</a>
+  </div>
+</div>
