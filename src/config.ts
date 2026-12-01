@@ -32,6 +32,11 @@ export const LINKS = {
   estrategosClube: '#',
 };
 
+// Programa de Associados da Amazon (associados.amazon.com.br).
+// Cole aqui a sua "ID de rastreamento" (termina em -20). Enquanto estiver vazio,
+// os links levam à Amazon normalmente, mas sem gerar comissão.
+export const AMAZON_TAG = '';
+
 // Categorias do blog. O "slug" aparece no endereço da página.
 export const CATEGORIAS = [
   { slug: 'estrategia', nome: 'Estratégia', descricao: 'Decisões, posicionamento e direção de negócio.' },

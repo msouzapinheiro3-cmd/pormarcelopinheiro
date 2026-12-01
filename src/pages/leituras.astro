@@ -1,6 +1,7 @@
 ---
 import Base from '../layouts/Base.astro';
 import { getCollection } from 'astro:content';
+import { linkAmazon, AVISO_AFILIADO } from '../lib/amazon';
 const leituras = await getCollection('leituras');
 ---
 <Base titulo="Leituras recomendadas" descricao="Livros recomendados por Marcelo Pinheiro sobre estratégia, gestão, liderança e alta performance.">
@@ -9,13 +10,14 @@ const leituras = await getCollection('leituras');
       <span class="sobretitulo">Estante</span>
       <h1>Leituras recomendadas</h1>
       <p class="lead">Livros que ajudam empresários e líderes a pensar melhor, decidir melhor e liderar melhor.</p>
-      <div class="grade grade-2" style="margin-top:32px">
+      <p class="aviso-afiliado">{AVISO_AFILIADO}</p>
+      <div class="grade grade-2" style="margin-top:24px">
         {leituras.map((l) => (
           <div class="recomendacao">
             <h3>{l.data.titulo}</h3>
             <div class="autor">{l.data.autor} · {l.data.tema}</div>
             <p class="porque">{l.data.porque}</p>
-            {l.data.link && <p style="margin-top:10px"><a class="link-seta" href={l.data.link} target="_blank" rel="noopener">Ver o livro</a></p>}
+            <p style="margin-top:14px"><a class="btn btn-ouro" style="padding:8px 18px; font-size:.88rem" href={linkAmazon(l.data)} target="_blank" rel="sponsored noopener">Ver na Amazon</a></p>
           </div>
         ))}
       </div>

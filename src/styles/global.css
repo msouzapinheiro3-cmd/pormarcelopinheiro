@@ -187,3 +187,5 @@ p { margin: 0 0 1em; }
 .lista-check li { padding-left: 28px; position: relative; }
 .lista-check li::before { content: ''; position: absolute; left: 0; top: .55em; width: 14px; height: 3px; background: var(--ouro); }
 .foto-lateral img { border-radius: 16px; width: 100%; aspect-ratio: 4/5; object-fit: cover; object-position: center 25%; }
+
+.aviso-afiliado { font-size: .85rem; color: var(--texto-2); background: var(--papel-2); border-radius: 8px; padding: 10px 14px; margin-top: 16px; }

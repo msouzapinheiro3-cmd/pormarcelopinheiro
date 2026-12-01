@@ -3,6 +3,7 @@ import Base from '../layouts/Base.astro';
 import CardArtigo from '../components/CardArtigo.astro';
 import Chamada from '../components/Chamada.astro';
 import { EIXOS } from '../data/metodo';
+import { linkAmazon } from '../lib/amazon';
 import { getCollection } from 'astro:content';
 import { artigosPublicados } from '../lib/artigos';
 import { SITE, CATEGORIAS } from '../config';
@@ -96,7 +97,7 @@ const podcasts = (await getCollection('podcasts')).slice(0, 2);
           <div class="cabeca-secao"><div><span class="sobretitulo">Estante</span><h2>Leituras recomendadas</h2></div><a class="link-seta" href={url('leituras')}>Todas</a></div>
           <div style="display:grid; gap:14px">
             {leituras.map((l) => (
-              <div class="recomendacao"><h3>{l.data.titulo}</h3><div class="autor">{l.data.autor} · {l.data.tema}</div><p class="porque">{l.data.porque}</p></div>
+              <div class="recomendacao"><h3>{l.data.titulo}</h3><div class="autor">{l.data.autor} · {l.data.tema}</div><p class="porque">{l.data.porque}</p><p style="margin-top:10px"><a class="link-seta" href={linkAmazon(l.data)} target="_blank" rel="sponsored noopener">Ver na Amazon</a></p></div>
             ))}
           </div>
         </div>

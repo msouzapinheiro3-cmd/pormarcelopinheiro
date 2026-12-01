@@ -25,6 +25,8 @@ const leituras = defineCollection({
     autor: z.string(),
     tema: z.string(),
     porque: z.string(),
+    // Código do livro na Amazon (ASIN/ISBN-10), ex.: 8535932674. Opcional.
+    asin: z.string().optional(),
     link: z.string().optional(),
   }),
 });

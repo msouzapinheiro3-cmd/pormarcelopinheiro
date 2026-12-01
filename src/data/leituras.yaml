@@ -1,7 +1,10 @@
 # =====================================================================
 #  RECOMENDAÇÕES DE LEITURA
 #  Para adicionar um livro, copie um bloco abaixo, mude o "id" (único,
-#  sem espaços) e preencha. "link" é opcional (ex.: página na Amazon).
+#  sem espaços) e preencha. O botão "Ver na Amazon" é criado sozinho.
+#  Opcional: "asin" = código do livro na Amazon (aparece na página do
+#  livro como ASIN ou ISBN-10). Com ele, o link vai direto para o livro;
+#  sem ele, o link abre a busca da Amazon pelo título e autor.
 # =====================================================================
 
 - id: boa-estrategia-ma-estrategia

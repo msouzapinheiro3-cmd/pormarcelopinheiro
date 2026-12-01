@@ -36,6 +36,7 @@ No ar em: https://www.pormarcelopinheiro.com.br
 | Links (newsletter, LinkedIn, YouTube, Instagram, e-mail, WhatsApp) e textos gerais | `src/config.ts` |
 | Sua foto | envie para `public/marcelo.jpg` e preencha `foto: 'marcelo.jpg'` em `src/config.ts` |
 | Livros recomendados | `src/data/leituras.yaml` |
+| Sua ID de associado da Amazon (comissão) | `AMAZON_TAG` em `src/config.ts` |
 | Podcasts recomendados | `src/data/podcasts.yaml` |
 | Vídeos do YouTube em destaque | `src/data/videos.yaml` |
 | Edições da newsletter do LinkedIn | `src/data/newsletter.yaml` |

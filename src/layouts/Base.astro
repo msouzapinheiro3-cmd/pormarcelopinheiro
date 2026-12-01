@@ -2,6 +2,7 @@
 import '../styles/global.css';
 import { SITE, MENU, LINKS, CATEGORIAS } from '../config';
 import { url, linkAtivo } from '../lib/util';
+import { AVISO_AFILIADO } from '../lib/amazon';
 
 interface Props { titulo?: string; descricao?: string; tipo?: 'website' | 'article'; }
 const { titulo, descricao = SITE.descricao, tipo = 'website' } = Astro.props;
@@ -79,6 +80,7 @@ const redes = [
         <span>© {new Date().getFullYear()} {SITE.nome}. Método A.R.R.O.C.H.A.® é marca registrada.</span>
         <span>{SITE.dominio}</span>
       </div>
+      <p style="font-size:.78rem; margin:14px 0 0; color:#7f8aa0">{AVISO_AFILIADO}</p>
     </div>
   </footer>
 
