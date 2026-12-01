@@ -3,6 +3,8 @@
 Blog de autoridade em estratégia, gestão e liderança para empresários.
 Gratuito, de acesso livre, publicado automaticamente pelo GitHub Pages.
 
+No ar em: https://msouzapinheiro3-cmd.github.io/pormarcelopinheiro/ (até o domínio próprio ser ligado)
+
 ## Como publicar um novo artigo (5 minutos, direto no navegador)
 
 1. No GitHub, abra a pasta `src/content/artigos`.
