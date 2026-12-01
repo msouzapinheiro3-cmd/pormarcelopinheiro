@@ -35,7 +35,7 @@ export const LINKS = {
 // Programa de Associados da Amazon (associados.amazon.com.br).
 // Cole aqui a sua "ID de rastreamento" (termina em -20). Enquanto estiver vazio,
 // os links levam à Amazon normalmente, mas sem gerar comissão.
-export const AMAZON_TAG = '';
+export const AMAZON_TAG = 'pormarcelop0e-20';
 
 // Categorias do blog. O "slug" aparece no endereço da página.
 export const CATEGORIAS = [
