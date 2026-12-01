@@ -30,6 +30,7 @@ const leituras = defineCollection({
     capa: z.string().optional(),
     destaque: z.boolean().default(false),
     ordem: z.number().default(999),
+    nota: z.string().optional(),
     link: z.string().optional(),
   }),
 });

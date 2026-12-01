@@ -196,3 +196,4 @@ p { margin: 0 0 1em; }
 .livro-destaque h2 { color: var(--branco); margin-bottom: 6px; }
 .livro-destaque .autor { color: var(--ouro-claro); font-size: .92rem; margin-bottom: 14px; }
 @media (max-width: 620px) { .livro-destaque { grid-template-columns: 1fr; padding: 24px; } .livro-destaque .capa { max-width: 180px; } .livro { grid-template-columns: 72px 1fr; } }
+.livro-destaque + .livro-destaque { margin-top: 20px; }

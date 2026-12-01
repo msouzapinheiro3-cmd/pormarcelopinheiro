@@ -18,10 +18,11 @@
   titulo: "Influência: negócios de verdade, vozes que conectam, marcas que transformam"
   autor: "Organização de Joel Jota"
   tema: Desenvolvimento pessoal
+  nota: "Organização de Joel Jota · com participação de Marcelo Pinheiro"
   porque: "Livro do qual sou coautor. Reúne histórias de empreendedores que lideram com verdade, constroem autoridade com consistência e transformam suas marcas em plataformas de impacto real."
 
 - id: descubra-seus-pontos-fortes
-  ordem: 2
+  ordem: 3
   asin: "854310775X"
   capa: "https://m.media-amazon.com/images/I/613mYWSLMXL._SL500_.jpg"
   titulo: "Descubra seus Pontos Fortes 2.0"
@@ -30,7 +31,7 @@
   porque: "Em vez de gastar energia corrigindo fraquezas, o líder cresce mais rápido investindo no que já faz bem, e isso vale para a equipe também."
 
 - id: ferramentas-dos-titas
-  ordem: 3
+  ordem: 4
   asin: "6555604301"
   capa: "https://m.media-amazon.com/images/I/51ku56ZdtTL._SL500_.jpg"
   titulo: "Ferramentas dos Titãs"
@@ -39,7 +40,7 @@
   porque: "Uma caixa de ferramentas com hábitos e rotinas de pessoas de alta performance. Para ler aos poucos e aplicar o que serve para você."
 
 - id: habitos-atomicos
-  ordem: 4
+  ordem: 5
   asin: "8550807567"
   capa: "https://m.media-amazon.com/images/I/81eT2pjx4jL._SL500_.jpg"
   titulo: "Hábitos Atômicos"
@@ -48,7 +49,7 @@
   porque: "Mostra como pequenas mudanças diárias geram grandes resultados. Conversa direto com o eixo Hábito do Método A.R.R.O.C.H.A.®."
 
 - id: diario-estoico
-  ordem: 5
+  ordem: 6
   asin: "6555605553"
   capa: "https://m.media-amazon.com/images/I/71DMS2JCTXL._SL500_.jpg"
   titulo: "Diário Estoico"
@@ -57,7 +58,7 @@
   porque: "Uma reflexão estoica por dia para treinar serenidade, disciplina e clareza na hora de decidir sob pressão."
 
 - id: 10x-mais-facil-que-2x
-  ordem: 6
+  ordem: 7
   asin: "6555649941"
   capa: "https://m.media-amazon.com/images/I/716iDEnpALL._SL500_.jpg"
   titulo: "10x é Mais Fácil que 2x"
@@ -66,7 +67,7 @@
   porque: "Provoca o empresário a pensar grande: crescer 10 vezes exige escolher menos coisas e fazer muito melhor, não trabalhar mais."
 
 - id: outlive
-  ordem: 7
+  ordem: 8
   asin: "6555606150"
   capa: "https://m.media-amazon.com/images/I/51s+m-zCqCL._SL500_.jpg"
   titulo: "Outlive"
@@ -75,7 +76,7 @@
   porque: "Liderar por décadas exige energia. Um guia sério sobre saúde e longevidade para quem quer performance no longo prazo."
 
 - id: biblia-de-vendas
-  ordem: 8
+  ordem: 9
   asin: "8550823376"
   capa: "https://m.media-amazon.com/images/I/51fq8QUC3RL._SL500_.jpg"
   titulo: "A Bíblia de Vendas"
@@ -84,7 +85,7 @@
   porque: "Um manual prático e direto sobre vendas e relacionamento com clientes, útil para o empresário e para todo o time comercial."
 
 - id: o-conselheiro-confiavel
-  ordem: 9
+  ordem: 10
   asin: "6555207310"
   capa: "https://m.media-amazon.com/images/I/612sH+3pWhL._SL500_.jpg"
   titulo: "O Conselheiro Confiável"
@@ -93,10 +94,21 @@
   porque: "Leitura essencial para consultores e mentores: confiança é o que transforma um prestador de serviço em conselheiro."
 
 - id: as-16-leis-do-sucesso
-  ordem: 10
+  ordem: 11
   asin: "8562409960"
   capa: "https://m.media-amazon.com/images/I/71ZB2soKVgL._SL500_.jpg"
   titulo: "As 16 Leis do Sucesso"
   autor: "Napoleon Hill"
   tema: Desenvolvimento pessoal
   porque: "Um clássico sobre propósito, persistência e mentalidade, princípios que continuam atuais para quem empreende."
+
+- id: a-maquina-do-tempo
+  ordem: 2
+  destaque: true
+  asin: "6550477409"
+  capa: "https://m.media-amazon.com/images/I/61Z0WuUKpPL._SL500_.jpg"
+  titulo: "A Máquina do Tempo: 11.520 anos de lições atemporais"
+  autor: "Organização de Joel Jota"
+  nota: "Organização de Joel Jota · com participação de Marcelo Pinheiro · Recorde no Guinness World Records"
+  tema: Desenvolvimento pessoal
+  porque: "Livro do qual sou coautor. Se você pudesse voltar 20 anos no tempo, o que diria a si mesmo? São 576 autores conversando com suas versões mais jovens, numa obra reconhecida pelo Guinness World Records como o livro com o maior número de coautores do mundo."

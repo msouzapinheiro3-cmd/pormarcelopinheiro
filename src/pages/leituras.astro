@@ -4,8 +4,8 @@ import Livro from '../components/Livro.astro';
 import { getCollection } from 'astro:content';
 import { linkAmazon, AVISO_AFILIADO } from '../lib/amazon';
 const todos = (await getCollection('leituras')).sort((a, b) => a.data.ordem - b.data.ordem);
-const destaque = todos.find((l) => l.data.destaque);
-const leituras = todos.filter((l) => l !== destaque);
+const destaques = todos.filter((l) => l.data.destaque);
+const leituras = todos.filter((l) => !l.data.destaque);
 ---
 <Base titulo="Leituras recomendadas" descricao="Livros que Marcelo Pinheiro leu e recomenda sobre estratégia, gestão, liderança, vendas e alta performance.">
   <section class="secao">
@@ -15,20 +15,22 @@ const leituras = todos.filter((l) => l !== destaque);
       <p class="lead">Livros que li e recomendo a empresários e líderes que querem pensar melhor, decidir melhor e liderar melhor.</p>
       <p class="aviso-afiliado">{AVISO_AFILIADO}</p>
 
-      {destaque && (
+      {destaques.length > 0 && <h2 style="margin-top:40px">Livros dos quais sou coautor</h2>}
+      {destaques.map((destaque) => (
         <div class="livro-destaque">
           <a class="capa" href={linkAmazon(destaque.data)} target="_blank" rel="sponsored noopener"><img src={destaque.data.capa} alt={`Capa do livro ${destaque.data.titulo}`} width="220" height="330" /></a>
           <div>
             <span class="sobretitulo">Sou coautor</span>
             <h2>{destaque.data.titulo}</h2>
-            <div class="autor">Organização de Joel Jota · com participação de Marcelo Pinheiro</div>
+            {destaque.data.nota && <div class="autor">{destaque.data.nota}</div>}
             <p>{destaque.data.porque}</p>
             <p style="margin-top:18px"><a class="btn btn-ouro" href={linkAmazon(destaque.data)} target="_blank" rel="sponsored noopener">Comprar na Amazon</a></p>
           </div>
         </div>
-      )}
+      ))}
+      <h2 style="margin-top:48px">Livros que recomendo</h2>
 
-      <div class="grade grade-2" style="margin-top:32px">
+      <div class="grade grade-2" style="margin-top:20px">
         {leituras.map((l) => <Livro livro={l} />)}
       </div>
     </div>
