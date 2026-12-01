@@ -29,11 +29,8 @@ jobs:
           node-version: 22
           cache: npm
       - run: npm ci
+      # O endereço do site (www.pormarcelopinheiro.com.br) está em astro.config.mjs
       - run: npm run build
-        env:
-          # Enquanto o domínio próprio não estiver ligado, o site roda em <usuario>.github.io/<repositorio>
-          SITE_URL: ${{ steps.pages.outputs.origin }}
-          BASE_PATH: ${{ steps.pages.outputs.base_path }}
       - uses: actions/upload-pages-artifact@v3
         with:
           path: dist

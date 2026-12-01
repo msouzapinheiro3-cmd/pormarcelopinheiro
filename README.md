@@ -3,7 +3,7 @@
 Blog de autoridade em estratégia, gestão e liderança para empresários.
 Gratuito, de acesso livre, publicado automaticamente pelo GitHub Pages.
 
-No ar em: https://msouzapinheiro3-cmd.github.io/pormarcelopinheiro/ (até o domínio próprio ser ligado)
+No ar em: https://www.pormarcelopinheiro.com.br
 
 ## Como publicar um novo artigo (5 minutos, direto no navegador)
 
@@ -41,14 +41,15 @@ No ar em: https://msouzapinheiro3-cmd.github.io/pormarcelopinheiro/ (até o dom�
 | Edições da newsletter do LinkedIn | `src/data/newsletter.yaml` |
 | Página Sobre (semente do site institucional) | `src/pages/sobre.astro` |
 
-## Domínio próprio (www.pormarcelopinheiro.com.br)
+## Domínio próprio (www.pormarcelopinheiro.com.br) — já configurado em 01/12/2026
+
+O DNS fica no painel da UOL Host. Referência do que foi feito:
 
 1. No GitHub: **Settings → Pages → Custom domain**, digite `www.pormarcelopinheiro.com.br` e salve.
 2. No Registro.br (zona DNS do domínio), crie um registro **CNAME**: nome `www` apontando para `<seu-usuario>.github.io`.
 3. Para o domínio sem "www" funcionar, crie registros **A** para `pormarcelopinheiro.com.br`
    apontando para `185.199.108.153`, `185.199.109.153`, `185.199.110.153` e `185.199.111.153`.
 4. Volte em Settings → Pages e marque **Enforce HTTPS** quando ficar disponível.
-5. No arquivo `.github/workflows/deploy.yml`, apague as duas linhas `SITE_URL` e `BASE_PATH`.
 
 ## Para quem for mexer no código
 
