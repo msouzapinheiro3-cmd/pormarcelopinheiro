@@ -3,7 +3,7 @@ import Base from '../layouts/Base.astro';
 import CardArtigo from '../components/CardArtigo.astro';
 import Chamada from '../components/Chamada.astro';
 import { EIXOS } from '../data/metodo';
-import { linkAmazon } from '../lib/amazon';
+import Livro from '../components/Livro.astro';
 import { getCollection } from 'astro:content';
 import { artigosPublicados } from '../lib/artigos';
 import { SITE, CATEGORIAS } from '../config';
@@ -13,7 +13,8 @@ import { LINKS } from '../config';
 const artigos = await artigosPublicados();
 const destaque = artigos.find((a) => a.data.destaque) ?? artigos[0];
 const recentes = artigos.filter((a) => a.id !== destaque?.id).slice(0, 4);
-const leituras = (await getCollection('leituras')).slice(0, 3);
+const todasLeituras = (await getCollection('leituras')).sort((a, b) => a.data.ordem - b.data.ordem);
+const leituras = [...todasLeituras.filter((l) => l.data.destaque), ...todasLeituras.filter((l) => !l.data.destaque)].slice(0, 3);
 const podcasts = (await getCollection('podcasts')).slice(0, 2);
 ---
 <Base>
@@ -33,7 +34,7 @@ const podcasts = (await getCollection('podcasts')).slice(0, 2);
         <figcaption class="legenda">
           <strong>Marcelo Pinheiro</strong>
           Mentor de empresários e negócios. Mais de 25 anos em liderança, estratégia e desenvolvimento de negócios.
-          <div class="selos"><span class="selo">Método A.R.R.O.C.H.A.®</span><span class="selo">Estratégos Clube Premium</span></div>
+          <div class="selos"><span class="selo">Método A.R.R.O.C.H.A.®</span><span class="selo">Coautor do livro Influência</span><span class="selo">Estratégos Clube Premium</span></div>
         </figcaption>
       </figure>
     </div>
@@ -96,9 +97,7 @@ const podcasts = (await getCollection('podcasts')).slice(0, 2);
         <div>
           <div class="cabeca-secao"><div><span class="sobretitulo">Estante</span><h2>Leituras recomendadas</h2></div><a class="link-seta" href={url('leituras')}>Todas</a></div>
           <div style="display:grid; gap:14px">
-            {leituras.map((l) => (
-              <div class="recomendacao"><h3>{l.data.titulo}</h3><div class="autor">{l.data.autor} · {l.data.tema}</div><p class="porque">{l.data.porque}</p><p style="margin-top:10px"><a class="link-seta" href={linkAmazon(l.data)} target="_blank" rel="sponsored noopener">Ver na Amazon</a></p></div>
-            ))}
+            {leituras.map((l) => <Livro livro={l} />)}
           </div>
         </div>
         <div>

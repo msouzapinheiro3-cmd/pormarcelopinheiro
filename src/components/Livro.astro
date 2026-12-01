@@ -1,0 +1,14 @@
+---
+import { linkAmazon } from '../lib/amazon';
+const { livro } = Astro.props;
+const l = livro.data;
+---
+<div class="recomendacao livro">
+  {l.capa && <a class="capa" href={linkAmazon(l)} target="_blank" rel="sponsored noopener"><img src={l.capa} alt={`Capa do livro ${l.titulo}`} loading="lazy" width="120" height="180" /></a>}
+  <div>
+    <h3>{l.titulo}</h3>
+    <div class="autor">{l.autor} · {l.tema}</div>
+    <p class="porque">{l.porque}</p>
+    <p style="margin-top:12px"><a class="btn btn-ouro" style="padding:8px 18px; font-size:.88rem" href={linkAmazon(l)} target="_blank" rel="sponsored noopener">Ver na Amazon</a></p>
+  </div>
+</div>

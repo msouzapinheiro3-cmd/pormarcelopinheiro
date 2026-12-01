@@ -1,25 +1,35 @@
 ---
 import Base from '../layouts/Base.astro';
+import Livro from '../components/Livro.astro';
 import { getCollection } from 'astro:content';
 import { linkAmazon, AVISO_AFILIADO } from '../lib/amazon';
-const leituras = await getCollection('leituras');
+const todos = (await getCollection('leituras')).sort((a, b) => a.data.ordem - b.data.ordem);
+const destaque = todos.find((l) => l.data.destaque);
+const leituras = todos.filter((l) => l !== destaque);
 ---
-<Base titulo="Leituras recomendadas" descricao="Livros recomendados por Marcelo Pinheiro sobre estratégia, gestão, liderança e alta performance.">
+<Base titulo="Leituras recomendadas" descricao="Livros que Marcelo Pinheiro leu e recomenda sobre estratégia, gestão, liderança, vendas e alta performance.">
   <section class="secao">
     <div class="container">
       <span class="sobretitulo">Estante</span>
       <h1>Leituras recomendadas</h1>
       <p class="lead">Livros que li e recomendo a empresários e líderes que querem pensar melhor, decidir melhor e liderar melhor.</p>
       <p class="aviso-afiliado">{AVISO_AFILIADO}</p>
-      <div class="grade grade-2" style="margin-top:24px">
-        {leituras.map((l) => (
-          <div class="recomendacao">
-            <h3>{l.data.titulo}</h3>
-            <div class="autor">{l.data.autor} · {l.data.tema}</div>
-            <p class="porque">{l.data.porque}</p>
-            <p style="margin-top:14px"><a class="btn btn-ouro" style="padding:8px 18px; font-size:.88rem" href={linkAmazon(l.data)} target="_blank" rel="sponsored noopener">Ver na Amazon</a></p>
+
+      {destaque && (
+        <div class="livro-destaque">
+          <a class="capa" href={linkAmazon(destaque.data)} target="_blank" rel="sponsored noopener"><img src={destaque.data.capa} alt={`Capa do livro ${destaque.data.titulo}`} width="220" height="330" /></a>
+          <div>
+            <span class="sobretitulo">Sou coautor</span>
+            <h2>{destaque.data.titulo}</h2>
+            <div class="autor">Organização de Joel Jota · com participação de Marcelo Pinheiro</div>
+            <p>{destaque.data.porque}</p>
+            <p style="margin-top:18px"><a class="btn btn-ouro" href={linkAmazon(destaque.data)} target="_blank" rel="sponsored noopener">Comprar na Amazon</a></p>
           </div>
-        ))}
+        </div>
+      )}
+
+      <div class="grade grade-2" style="margin-top:32px">
+        {leituras.map((l) => <Livro livro={l} />)}
       </div>
     </div>
   </section>
