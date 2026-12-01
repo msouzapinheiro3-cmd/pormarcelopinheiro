@@ -13,8 +13,9 @@ const redes = [
   { nome: 'LinkedIn', href: LINKS.linkedin },
   { nome: 'YouTube', href: LINKS.youtube },
   { nome: 'Instagram', href: LINKS.instagram },
+  { nome: 'WhatsApp comercial', href: LINKS.whatsapp },
   { nome: 'E-mail', href: LINKS.email },
-];
+].filter((r) => linkAtivo(r.href));
 ---
 <!doctype html>
 <html lang="pt-BR">
@@ -70,16 +71,12 @@ const redes = [
         <div>
           <h4>Acompanhe</h4>
           <ul>
-            {redes.map((r) => (
-              <li>{linkAtivo(r.href)
-                ? <a href={r.href} target="_blank" rel="noopener">{r.nome}</a>
-                : <span class="pendente" title="Link ainda não configurado">{r.nome}</span>}</li>
-            ))}
+            {redes.map((r) => <li><a href={r.href} target="_blank" rel="noopener">{r.nome}</a></li>)}
           </ul>
         </div>
       </div>
       <div class="final">
-        <span>© {new Date().getFullYear()} {SITE.nome}. A.R.R.O.C.H.A.® é marca registrada.</span>
+        <span>© {new Date().getFullYear()} {SITE.nome}. Método A.R.R.O.C.H.A.® é marca registrada.</span>
         <span>{SITE.dominio}</span>
       </div>
     </div>

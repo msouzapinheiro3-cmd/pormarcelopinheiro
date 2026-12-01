@@ -2,11 +2,12 @@
 import Base from '../layouts/Base.astro';
 import CardArtigo from '../components/CardArtigo.astro';
 import Chamada from '../components/Chamada.astro';
-import Foto from '../components/Foto.astro';
+import { EIXOS } from '../data/metodo';
 import { getCollection } from 'astro:content';
 import { artigosPublicados } from '../lib/artigos';
 import { SITE, CATEGORIAS } from '../config';
 import { url } from '../lib/util';
+import { LINKS } from '../config';
 
 const artigos = await artigosPublicados();
 const destaque = artigos.find((a) => a.data.destaque) ?? artigos[0];
@@ -26,16 +27,14 @@ const podcasts = (await getCollection('podcasts')).slice(0, 2);
           <a class="btn btn-linha" href={url('newsletter')}>Assinar a newsletter</a>
         </div>
       </div>
-      <aside class="cartao-autor">
-        <Foto />
-        <h3>{SITE.nome}</h3>
-        <p>{SITE.minibio}</p>
-        <div class="selos">
-          <span class="selo">+25 anos de experiência</span>
-          <span class="selo">Método A.R.R.O.C.H.A.®</span>
-          <span class="selo">Estratégos Clube Premium</span>
-        </div>
-      </aside>
+      <figure class="retrato" style="margin:0">
+        <img src={url(SITE.retrato)} alt="Marcelo Pinheiro, mentor de empresários" width="900" height="1350" />
+        <figcaption class="legenda">
+          <strong>Marcelo Pinheiro</strong>
+          Mentor de empresários e negócios. Mais de 25 anos em liderança, estratégia e desenvolvimento de negócios.
+          <div class="selos"><span class="selo">Método A.R.R.O.C.H.A.®</span><span class="selo">Estratégos Clube Premium</span></div>
+        </figcaption>
+      </figure>
     </div>
   </section>
 
@@ -48,6 +47,26 @@ const podcasts = (await getCollection('podcasts')).slice(0, 2);
       <div class="grade">
         {destaque && <CardArtigo artigo={destaque} destaque />}
         {recentes.map((a) => <CardArtigo artigo={a} />)}
+      </div>
+    </div>
+  </section>
+
+  <section class="secao secao-escura">
+    <div class="container hero-grid" style="align-items:start">
+      <div>
+        <span class="sobretitulo">Método A.R.R.O.C.H.A.®</span>
+        <h2 style="font-size:clamp(1.8rem,3.6vw,2.6rem)">Quando a empresa só anda com o dono empurrando, o problema não é esforço. É método.</h2>
+        <div class="arrocha-letras">{EIXOS.map((e) => <span>{e.letra}</span>)}</div>
+        <p>Sete eixos, da consciência à execução, para organizar a gestão e tirar o crescimento da dependência do dono. Cada eixo tem uma fala que denuncia o problema.</p>
+        <div style="display:flex; gap:12px; flex-wrap:wrap; margin-top:24px">
+          <a class="btn btn-ouro" href={url('metodo-arrocha')}>Conhecer o método</a>
+          <a class="btn btn-linha" href={LINKS.whatsapp} target="_blank" rel="noopener">Agendar Check-up gratuito</a>
+        </div>
+      </div>
+      <div class="eixos">
+        {EIXOS.map((e) => (
+          <div class="eixo"><span class="letra">{e.letra}</span><div><h3>{e.nome}</h3><p class="fala">“{e.fala}”</p></div></div>
+        ))}
       </div>
     </div>
   </section>

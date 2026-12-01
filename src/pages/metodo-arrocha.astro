@@ -1,0 +1,64 @@
+---
+import Base from '../layouts/Base.astro';
+import { EIXOS, ATUACAO, PARA_QUEM } from '../data/metodo';
+import { LINKS, SITE } from '../config';
+import { url } from '../lib/util';
+---
+<Base titulo="Método A.R.R.O.C.H.A.®" descricao="Sete eixos, da consciência à execução, para organizar a gestão da empresa e tirar o crescimento da dependência do dono. Criado por Marcelo Pinheiro.">
+  <section class="hero">
+    <div class="container hero-grid">
+      <div>
+        <span class="sobretitulo">Método A.R.R.O.C.H.A.®</span>
+        <h1>Quando a empresa só anda com o dono empurrando, o problema não é esforço. <em>É método.</em></h1>
+        <p class="lead">Sete eixos, da consciência à execução, para organizar a gestão, alinhar sócios e time e fazer a empresa crescer sem depender de você para tudo.</p>
+        <div class="acoes">
+          <a class="btn btn-ouro" href={LINKS.whatsapp} target="_blank" rel="noopener">Quero o Check-up gratuito</a>
+          <a class="btn btn-linha" href="#eixos">Ver os sete eixos</a>
+        </div>
+        <p style="margin-top:28px; font-size:.9rem; color:var(--texto-2)"><strong style="color:var(--tinta)">Atuação:</strong> {ATUACAO.join(' · ')}</p>
+      </div>
+      <div class="foto-lateral"><img src={url('imagens/marcelo-conversa.jpg')} alt="Marcelo Pinheiro" width="900" height="1350" /></div>
+    </div>
+  </section>
+
+  <section class="secao" id="eixos">
+    <div class="container estreito">
+      <span class="sobretitulo">Os sete eixos</span>
+      <h2>Cada eixo com a fala que o denuncia</h2>
+      <p class="lead">Se você já disse alguma destas frases, já sabe por onde começar.</p>
+      <div class="eixos" style="margin-top:28px">
+        {EIXOS.map((e) => (
+          <div class="eixo">
+            <span class="letra">{e.letra}</span>
+            <div><h3>{e.nome}</h3><p>{e.descricao}</p><p class="fala">“{e.fala}”</p></div>
+          </div>
+        ))}
+      </div>
+    </div>
+  </section>
+
+  <section class="secao secao-alt">
+    <div class="container grade grade-2" style="gap:48px; align-items:start">
+      <div>
+        <span class="sobretitulo">Para quem é</span>
+        <h2>Situações em que o método faz diferença</h2>
+        <ul class="lista-check" style="margin-top:20px">{PARA_QUEM.map((p) => <li>{p}</li>)}</ul>
+        <p style="margin-top:20px; font-size:.95rem; color:var(--texto-2)"><strong style="color:var(--tinta)">Perfil:</strong> empresas com no mínimo 5 colaboradores. Havendo sócios, todos participam do processo.</p>
+      </div>
+      <div class="card" style="padding:32px">
+        <span class="etiqueta">Diagnóstico gratuito</span>
+        <h2 style="margin:4px 0 8px">Check-up A.R.R.O.C.H.A.®</h2>
+        <p style="font-size:1rem">Uma conversa de diagnóstico para verificar se o seu negócio se enquadra no perfil. Você sai com os <strong>sete eixos avaliados</strong> e as <strong>prioridades dos próximos 90 dias</strong>. Clareza, mesmo que nunca vire cliente.</p>
+        <p style="margin-top:16px"><a class="btn btn-ouro" href={LINKS.whatsapp} target="_blank" rel="noopener">Agendar pelo WhatsApp</a></p>
+        <p style="font-size:.85rem; margin-top:8px">WhatsApp comercial: {LINKS.whatsappTexto}</p>
+      </div>
+    </div>
+  </section>
+
+  <section class="secao">
+    <div class="container estreito" style="text-align:center">
+      <p class="lead">Método criado por <strong style="color:var(--tinta)">{SITE.nome}</strong>, mentor para empresários e negócios.</p>
+      <a class="link-seta" href={url('sobre')}>Conheça a trajetória</a>
+    </div>
+  </section>
+</Base>

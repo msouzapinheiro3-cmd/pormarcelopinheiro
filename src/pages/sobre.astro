@@ -1,9 +1,8 @@
 ---
 import Base from '../layouts/Base.astro';
-import Foto from '../components/Foto.astro';
 import Chamada from '../components/Chamada.astro';
 import { SITE, LINKS } from '../config';
-import { linkAtivo } from '../lib/util';
+import { linkAtivo, url } from '../lib/util';
 // Esta página é a semente do site institucional (trajetória, portfólio e resultados virão depois).
 const contato = linkAtivo(LINKS.whatsapp) ? LINKS.whatsapp : linkAtivo(LINKS.email) ? LINKS.email : '#';
 ---
@@ -15,23 +14,17 @@ const contato = linkAtivo(LINKS.whatsapp) ? LINKS.whatsapp : linkAtivo(LINKS.ema
         <h1>{SITE.nome}</h1>
         <p class="lead">{SITE.minibio}</p>
         <p>Atua ajudando executivos, empresários e profissionais em posições de liderança a conquistarem clareza estratégica, fortalecerem sua autoridade, melhorarem sua comunicação, desenvolverem equipes e transformarem conhecimento em resultados concretos.</p>
-        <div class="acoes"><a class="btn btn-ouro" href={contato} target="_blank" rel="noopener">Fale comigo sobre mentoria</a></div>
+        <ul class="lista-check" style="margin:20px 0">
+          <li>Mentoria para empresários</li><li>Consultoria empresarial: planejamento estratégico, expansão de novos negócios e posicionamento estratégico</li><li>Palestras e treinamentos</li><li>Formação de líderes</li>
+        </ul>
+        <div class="acoes"><a class="btn btn-ouro" href={contato} target="_blank" rel="noopener">Fale comigo pelo WhatsApp</a><a class="btn btn-linha" href={url('metodo-arrocha')}>Conheça o método</a></div>
       </div>
-      <aside class="cartao-autor">
-        <Foto />
-        <h3>Como posso ajudar</h3>
-        <div class="selos" style="flex-direction:column; align-items:flex-start">
-          <span class="selo">Mentoria para empresários</span>
-          <span class="selo">Consultoria empresarial</span>
-          <span class="selo">Palestras e treinamentos</span>
-          <span class="selo">Formação de líderes</span>
-        </div>
-      </aside>
+      <div class="foto-lateral"><img src={url('imagens/marcelo-sobre.jpg')} alt="Marcelo Pinheiro" width="900" height="1350" /></div>
     </div>
   </section>
   <section class="secao secao-alt">
     <div class="container grade" style="grid-template-columns: repeat(3,1fr)">
-      <div class="card"><span class="etiqueta">Método</span><h3>A.R.R.O.C.H.A.®</h3><p>Método próprio com foco em alta performance, gestão inteligente, posicionamento profissional e desenvolvimento de lideranças.</p></div>
+      <div class="card"><span class="etiqueta">Método</span><h3>A.R.R.O.C.H.A.®</h3><p>Sete eixos, da consciência à execução: Autoconhecimento, Responsabilidade, Rumo, Organização, Clareza, Hábito e Ação.</p><a class="link-seta" href={url('metodo-arrocha')} style="position:relative;z-index:2">Ver o método</a></div>
       <div class="card"><span class="etiqueta">Comunidade</span><h3>Estratégos Clube Premium</h3><p>Ambiente de troca, aprendizado e crescimento para empresários e líderes.</p></div>
       <div class="card"><span class="etiqueta">Experiência</span><h3>+25 anos</h3><p>Em liderança, estratégia, desenvolvimento de negócios e formação de líderes, também como professor universitário e palestrante.</p></div>
     </div>
