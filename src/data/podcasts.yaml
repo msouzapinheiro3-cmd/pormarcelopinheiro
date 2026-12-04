@@ -1,24 +1,25 @@
 # =====================================================================
 #  PODCASTS RECOMENDADOS
 #  Copie um bloco, mude o "id" e preencha. "link" é opcional.
+#  O número no início do "id" define a ordem na página.
 # =====================================================================
 
-- id: hbr-ideacast
+- id: 01-jota-jota-podcast
+  nome: JotaJota Podcast
+  tema: Alta performance e negócios
+  porque: Conversas de Joel Jota com empresários, atletas e líderes sobre disciplina, alta performance e construção de carreira e de negócios.
+
+- id: 02-como-voce-fez-isso
+  nome: Como Você Fez Isso? (Caio Carneiro)
+  tema: Empreendedorismo
+  porque: Caio Carneiro entrevista quem construiu resultados de verdade e vai fundo no como. Histórias reais com lições práticas para quem empreende.
+
+- id: 03-hbr-ideacast
   nome: HBR IdeaCast
   tema: Gestão e liderança (em inglês)
   porque: Entrevistas curtas com pesquisadores e executivos sobre os temas que a Harvard Business Review está discutindo.
 
-- id: masters-of-scale
-  nome: Masters of Scale
-  tema: Crescimento de empresas (em inglês)
-  porque: Histórias de fundadores sobre como escalar negócios, com lições práticas em cada episódio.
-
-- id: cafe-da-manha
+- id: 04-cafe-da-manha
   nome: Café da Manhã (Folha de S.Paulo)
   tema: Notícias e contexto
   porque: Um bom jeito de começar o dia entendendo o contexto econômico e político que afeta os negócios no Brasil.
-
-- id: o-assunto
-  nome: O Assunto (g1)
-  tema: Notícias e contexto
-  porque: Um tema por episódio, explicado com profundidade. Útil para enxergar o cenário além da manchete.
