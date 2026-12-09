@@ -1,0 +1,76 @@
+---
+import Base from '../layouts/Base.astro';
+import Chamada from '../components/Chamada.astro';
+import { FOTOS, FOTO_CAPA, VIDEO_DRIVE_ID, PASTA_DRIVE, fotoUrl } from '../data/evento';
+import { LINKS } from '../config';
+import { url } from '../lib/util';
+---
+<Base titulo="A Próxima Jogada" descricao="Fotos e vídeo do evento A Próxima Jogada, com Marcelo Pinheiro: estratégia, decisões e o tabuleiro de 2027 para empresários.">
+  <section class="evento-hero" style={`background-image: linear-gradient(180deg, rgba(13,26,48,.55), rgba(13,26,48,.92)), url(${fotoUrl(FOTO_CAPA, 2000)})`}>
+    <div class="container">
+      <span class="sobretitulo">Evento</span>
+      <h1>A Próxima Jogada</h1>
+      <p class="lead">Um encontro de empresários e líderes para olhar o tabuleiro de 2027 e decidir, com estratégia, qual é a próxima jogada de cada negócio.</p>
+      <div class="acoes">
+        <a class="btn btn-ouro" href="#video">Assistir ao vídeo</a>
+        <a class="btn btn-linha" href="#fotos">Ver as fotos</a>
+      </div>
+    </div>
+  </section>
+
+  <section class="secao" id="video">
+    <div class="container">
+      <span class="sobretitulo">Vídeo</span>
+      <h2>Como foi o evento</h2>
+      <div class="video-evento">
+        <iframe src={`https://drive.google.com/file/d/${VIDEO_DRIVE_ID}/preview`} title="Vídeo do evento A Próxima Jogada" allow="autoplay; fullscreen" allowfullscreen loading="lazy"></iframe>
+      </div>
+    </div>
+  </section>
+
+  <section class="secao secao-alt" id="fotos">
+    <div class="container">
+      <div class="cabeca-secao">
+        <div><span class="sobretitulo">Galeria</span><h2>Fotos do evento</h2></div>
+        <a class="link-seta" href={PASTA_DRIVE} target="_blank" rel="noopener">Ver todas as fotos</a>
+      </div>
+      <div class="galeria">
+        {FOTOS.map((id, i) => (
+          <button class="foto-evento" data-grande={fotoUrl(id, 2000)} aria-label={`Ampliar foto ${i + 1}`}>
+            <img src={fotoUrl(id, 700)} alt={`Evento A Próxima Jogada, foto ${i + 1}`} loading="lazy" />
+          </button>
+        ))}
+      </div>
+    </div>
+  </section>
+
+  <section class="secao">
+    <div class="container">
+      <div class="chamada">
+        <div>
+          <span class="sobretitulo">Próximas edições</span>
+          <h2>Quer participar da próxima?</h2>
+          <p style="margin:0">Fale comigo pelo WhatsApp para saber das próximas turmas e encontros para empresários.</p>
+        </div>
+        <div class="acoes">
+          <a class="btn btn-ouro" href={LINKS.whatsapp} target="_blank" rel="noopener">Falar no WhatsApp</a>
+          <a class="btn btn-linha" style="color:#fff" href={url('metodo-arrocha')}>Conhecer o método</a>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <dialog id="visor" class="visor" aria-label="Foto ampliada">
+    <button class="visor-fechar" aria-label="Fechar">×</button>
+    <img alt="" />
+  </dialog>
+
+  <script>
+    const visor = document.getElementById('visor') as HTMLDialogElement;
+    const img = visor.querySelector('img') as HTMLImageElement;
+    document.querySelectorAll<HTMLButtonElement>('.foto-evento').forEach((b) => {
+      b.addEventListener('click', () => { img.src = b.dataset.grande || ''; visor.showModal(); });
+    });
+    visor.addEventListener('click', () => visor.close());
+  </script>
+</Base>

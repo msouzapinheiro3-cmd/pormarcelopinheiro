@@ -65,7 +65,7 @@ p { margin: 0 0 1em; }
 .menu a { text-decoration: none; color: var(--texto); font-size: .95rem; font-weight: 500; }
 .menu a:hover, .menu a[aria-current='page'] { color: var(--ouro); }
 .menu-botao { display: none; background: none; border: 0; font-size: 1.6rem; color: var(--tinta); cursor: pointer; padding: 6px; }
-@media (max-width: 860px) {
+@media (max-width: 1000px) {
   .menu-botao { display: block; }
   .menu { display: none; position: absolute; top: 68px; left: 0; right: 0; background: var(--papel); flex-direction: column; align-items: flex-start; padding: 12px 20px 20px; gap: 14px; border-bottom: 1px solid var(--linha); }
   .menu.aberto { display: flex; }
@@ -197,3 +197,22 @@ p { margin: 0 0 1em; }
 .livro-destaque .autor { color: var(--ouro-claro); font-size: .92rem; margin-bottom: 14px; }
 @media (max-width: 620px) { .livro-destaque { grid-template-columns: 1fr; padding: 24px; } .livro-destaque .capa { max-width: 180px; } .livro { grid-template-columns: 72px 1fr; } }
 .livro-destaque + .livro-destaque { margin-top: 20px; }
+
+/* Evento A Próxima Jogada */
+.evento-hero { background-size: cover; background-position: center 35%; color: #dfe5ef; padding: 120px 0 72px; }
+.evento-hero h1 { color: var(--branco); font-size: clamp(2.4rem, 6vw, 4rem); }
+.evento-hero .lead { color: #dfe5ef; max-width: 640px; }
+.evento-hero .acoes { display: flex; gap: 12px; flex-wrap: wrap; margin-top: 24px; }
+.evento-hero .btn-linha { color: var(--branco); }
+.evento-hero .btn-linha:hover { background: var(--branco); color: var(--tinta); }
+.video-evento { position: relative; aspect-ratio: 16/9; border-radius: 14px; overflow: hidden; background: #000; margin-top: 20px; box-shadow: 0 16px 40px rgba(19,35,63,.18); }
+.video-evento iframe { position: absolute; inset: 0; width: 100%; height: 100%; border: 0; }
+.galeria { display: grid; grid-template-columns: repeat(auto-fill, minmax(220px, 1fr)); gap: 10px; }
+.foto-evento { padding: 0; border: 0; background: var(--papel-2); cursor: zoom-in; aspect-ratio: 4/3; overflow: hidden; border-radius: 8px; }
+.foto-evento img { width: 100%; height: 100%; object-fit: cover; transition: transform .25s; }
+.foto-evento:hover img { transform: scale(1.04); }
+@media (max-width: 520px) { .galeria { grid-template-columns: repeat(2, 1fr); gap: 6px; } }
+.visor { border: 0; padding: 0; background: transparent; max-width: 94vw; max-height: 92vh; }
+.visor::backdrop { background: rgba(8,14,26,.9); }
+.visor img { max-width: 94vw; max-height: 92vh; display: block; border-radius: 6px; }
+.visor-fechar { position: fixed; top: 14px; right: 18px; background: none; border: 0; color: #fff; font-size: 2.4rem; cursor: pointer; line-height: 1; }

@@ -56,5 +56,6 @@ export const MENU = [
   { href: 'videos', label: 'Vídeos' },
   { href: 'leituras', label: 'Leituras' },
   { href: 'podcasts', label: 'Podcasts' },
+  { href: 'a-proxima-jogada', label: 'A Próxima Jogada' },
   { href: 'sobre', label: 'Sobre' },
 ];
