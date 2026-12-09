@@ -5,11 +5,12 @@ import { FOTOS, FOTO_CAPA, VIDEO_DRIVE_ID, PASTA_DRIVE, fotoUrl } from '../data/
 import { LINKS } from '../config';
 import { url } from '../lib/util';
 ---
-<Base titulo="A Próxima Jogada" descricao="Fotos e vídeo do evento A Próxima Jogada, com Marcelo Pinheiro: estratégia, decisões e o tabuleiro de 2027 para empresários.">
+<Base titulo="A Próxima Jogada" descricao="Fotos e vídeo do evento A Próxima Jogada, com Marcelo Pinheiro, em 28/11/2026 no Café Coriolano, Fortaleza: estratégia, decisões e o tabuleiro de 2027 para empresários.">
   <section class="evento-hero" style={`background-image: linear-gradient(180deg, rgba(13,26,48,.55), rgba(13,26,48,.92)), url(${fotoUrl(FOTO_CAPA, 2000)})`}>
     <div class="container">
       <span class="sobretitulo">Evento</span>
       <h1>A Próxima Jogada</h1>
+      <p class="evento-info">28 de novembro de 2026 · Café Coriolano · Fortaleza, CE</p>
       <p class="lead">Um encontro de empresários e líderes para olhar o tabuleiro de 2027 e decidir, com estratégia, qual é a próxima jogada de cada negócio.</p>
       <div class="acoes">
         <a class="btn btn-ouro" href="#video">Assistir ao vídeo</a>
@@ -34,6 +35,7 @@ import { url } from '../lib/util';
         <div><span class="sobretitulo">Galeria</span><h2>Fotos do evento</h2></div>
         <a class="link-seta" href={PASTA_DRIVE} target="_blank" rel="noopener">Ver todas as fotos</a>
       </div>
+      <p class="credito">Fotos: AVOX Digital</p>
       <div class="galeria">
         {FOTOS.map((id, i) => (
           <button class="foto-evento" data-grande={fotoUrl(id, 2000)} aria-label={`Ampliar foto ${i + 1}`}>

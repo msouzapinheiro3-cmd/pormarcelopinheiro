@@ -216,3 +216,5 @@ p { margin: 0 0 1em; }
 .visor::backdrop { background: rgba(8,14,26,.9); }
 .visor img { max-width: 94vw; max-height: 92vh; display: block; border-radius: 6px; }
 .visor-fechar { position: fixed; top: 14px; right: 18px; background: none; border: 0; color: #fff; font-size: 2.4rem; cursor: pointer; line-height: 1; }
+.evento-info { color: var(--ouro-claro); font-weight: 600; letter-spacing: .02em; margin: -4px 0 14px; }
+.credito { font-size: .85rem; color: var(--texto-2); margin: -12px 0 16px; }
