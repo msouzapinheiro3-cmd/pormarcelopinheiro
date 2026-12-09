@@ -33,12 +33,12 @@ import { url } from '../lib/util';
     <div class="container">
       <div class="cabeca-secao">
         <div><span class="sobretitulo">Galeria</span><h2>Fotos do evento</h2></div>
-        <a class="link-seta" href={PASTA_DRIVE} target="_blank" rel="noopener">Ver todas as fotos</a>
+        <a class="btn btn-ouro" href={PASTA_DRIVE} target="_blank" rel="noopener">Baixar todas as fotos</a>
       </div>
-      <p class="credito">Fotos: AVOX Digital</p>
+      <p class="credito">Fotos: AVOX Digital · Clique em uma foto para ampliar e baixar em alta resolução. Para baixar todas, abra a pasta e use "Fazer download" no Google Drive.</p>
       <div class="galeria">
         {FOTOS.map((id, i) => (
-          <button class="foto-evento" data-grande={fotoUrl(id, 2000)} aria-label={`Ampliar foto ${i + 1}`}>
+          <button class="foto-evento" data-grande={fotoUrl(id, 2000)} data-baixar={`https://drive.google.com/uc?export=download&id=${id}`} aria-label={`Ampliar foto ${i + 1}`}>
             <img src={fotoUrl(id, 700)} alt={`Evento A Próxima Jogada, foto ${i + 1}`} loading="lazy" />
           </button>
         ))}
@@ -65,14 +65,16 @@ import { url } from '../lib/util';
   <dialog id="visor" class="visor" aria-label="Foto ampliada">
     <button class="visor-fechar" aria-label="Fechar">×</button>
     <img alt="" />
+    <a class="btn btn-ouro visor-baixar" href="#" target="_blank" rel="noopener">Baixar esta foto</a>
   </dialog>
 
   <script>
     const visor = document.getElementById('visor') as HTMLDialogElement;
     const img = visor.querySelector('img') as HTMLImageElement;
+    const baixar = visor.querySelector('.visor-baixar') as HTMLAnchorElement;
     document.querySelectorAll<HTMLButtonElement>('.foto-evento').forEach((b) => {
-      b.addEventListener('click', () => { img.src = b.dataset.grande || ''; visor.showModal(); });
+      b.addEventListener('click', () => { img.src = b.dataset.grande || ''; baixar.href = b.dataset.baixar || '#'; visor.showModal(); });
     });
-    visor.addEventListener('click', () => visor.close());
+    visor.addEventListener('click', (e) => { if (e.target !== baixar) visor.close(); });
   </script>
 </Base>
