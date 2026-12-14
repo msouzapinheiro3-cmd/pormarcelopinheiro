@@ -51,6 +51,7 @@ const redes = [
         {MENU.map((m) => (
           <a href={url(m.href)} aria-current={caminho.startsWith('/' + m.href) ? 'page' : undefined}>{m.label}</a>
         ))}
+        <a class="menu-assinar" href={url('inscrever')}>Assinar</a>
       </nav>
     </div>
   </header>

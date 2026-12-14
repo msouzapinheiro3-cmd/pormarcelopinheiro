@@ -3,7 +3,6 @@ import Base from '../layouts/Base.astro';
 import { LINKS, INSCRICAO } from '../config';
 import { url } from '../lib/util';
 const linkedin = LINKS.newsletterLinkedin;
-const temForm = INSCRICAO.formAction.trim() !== '';
 ---
 <Base titulo="Inscreva-se" descricao="Toda semana, uma leitura curta que transforma tendências de negócios em uma decisão prática para o empresário. Gratuito.">
   <section class="secao insc-hero">
@@ -22,21 +21,20 @@ const temForm = INSCRICAO.formAction.trim() !== '';
 
       <div class="insc-form card">
         <h2>Receba a próxima edição</h2>
-        <form method="post" action={temForm ? INSCRICAO.formAction : linkedin} target={temForm ? undefined : '_blank'} id="form-insc">
+        <form method="post" action={INSCRICAO.formAction} id="form-insc" novalidate>
           <label>Nome<input name="fields[name]" type="text" autocomplete="given-name" required placeholder="Seu nome" /></label>
           <label>E-mail<input name="fields[email]" type="email" autocomplete="email" required placeholder="voce@empresa.com.br" /></label>
-          <label>Você é
-            <select name="fields[perfil]" required>
-              <option value="" disabled selected>Selecione</option>
-              <option>Empresário(a) / sócio(a)</option>
-              <option>Executivo(a) / diretor(a)</option>
-              <option>Gestor(a) / líder de equipe</option>
-              <option>Profissional em transição para liderança</option>
-            </select>
-          </label>
+          <input type="hidden" name="ml-submit" value="1" />
+          <input type="hidden" name="anticsrf" value="true" />
+          <div class="insc-mel" aria-hidden="true"><label>Não preencha<input name="site_url" type="text" tabindex="-1" autocomplete="off" /></label></div>
           <button class="btn btn-ouro insc-botao" type="submit">Quero receber gratuitamente</button>
+          <p class="insc-msg" role="status" aria-live="polite"></p>
           <p class="insc-garantia">Gratuito. Sem spam. Você cancela com um clique.</p>
         </form>
+        <div class="insc-ok" hidden>
+          <h2>Inscrição feita! ✓</h2>
+          <p>A próxima edição chega no seu e-mail. Enquanto isso, aproveite os <a href={url('artigos')}>artigos do blog</a>.</p>
+        </div>
         <p class="insc-alt">Prefere ler no LinkedIn? <a href={linkedin} target="_blank" rel="noopener">Assine por lá</a>.</p>
       </div>
     </div>
@@ -76,6 +74,40 @@ const temForm = INSCRICAO.formAction.trim() !== '';
   </section>
 </Base>
 
+<script>
+  const form = document.getElementById('form-insc') as HTMLFormElement | null;
+  if (form) {
+    const msg = form.querySelector('.insc-msg') as HTMLElement;
+    const botao = form.querySelector('button[type=submit]') as HTMLButtonElement;
+    form.addEventListener('submit', async (ev) => {
+      ev.preventDefault();
+      msg.textContent = '';
+      const dados = new FormData(form);
+      if (dados.get('site_url')) return; // robô
+      const nome = String(dados.get('fields[name]') || '').trim();
+      const email = String(dados.get('fields[email]') || '').trim();
+      if (!nome) { msg.textContent = 'Digite seu nome.'; return; }
+      if (!/^[^\s@]+@[^\s@]+\.[^\s@]+$/.test(email)) { msg.textContent = 'Confira o seu e-mail.'; return; }
+      dados.delete('site_url');
+      botao.disabled = true; botao.textContent = 'Enviando...';
+      try {
+        const r = await fetch(form.action, { method: 'POST', body: dados });
+        const j = await r.json();
+        if (j.success) {
+          form.hidden = true;
+          (document.querySelector('.insc-ok') as HTMLElement).hidden = false;
+          (window as any).umami?.track?.('inscricao-newsletter');
+          return;
+        }
+        msg.textContent = 'Não foi possível concluir. Confira o e-mail e tente de novo.';
+      } catch {
+        msg.textContent = 'Falha de conexão. Tente de novo em instantes.';
+      }
+      botao.disabled = false; botao.textContent = 'Quero receber gratuitamente';
+    });
+  }
+</script>
+
 <style>
   .insc-hero { background: var(--tinta); color: #dfe5ef; }
   .insc-hero h1 { color: var(--branco); }
@@ -92,6 +124,10 @@ const temForm = INSCRICAO.formAction.trim() !== '';
   .insc-form label { display: grid; gap: 6px; font-size: .85rem; font-weight: 600; color: var(--tinta); }
   .insc-form input, .insc-form select { font: inherit; font-weight: 400; padding: 12px 14px; border: 1px solid var(--linha); border-radius: 10px; background: #fff; width: 100%; box-sizing: border-box; }
   .insc-botao { justify-content: center; width: 100%; padding: 14px; font-size: 1rem; }
+  .insc-mel { position: absolute; left: -9999px; width: 1px; height: 1px; overflow: hidden; }
+  .insc-msg { margin: 0; font-size: .85rem; color: #b3261e; text-align: center; min-height: 1em; }
+  .insc-msg:empty { display: none; }
+  .insc-ok h2 { color: var(--tinta); }
   .insc-garantia, .insc-alt { font-size: .8rem; color: var(--texto-2); margin: 0; text-align: center; }
   .insc-autor { display: grid; grid-template-columns: 260px 1fr; gap: 40px; align-items: center; }
   .insc-autor img { width: 100%; height: auto; border-radius: 16px; }

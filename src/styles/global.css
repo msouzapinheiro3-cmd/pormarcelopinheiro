@@ -64,6 +64,8 @@ p { margin: 0 0 1em; }
 .menu { display: flex; gap: 22px; align-items: center; }
 .menu a { text-decoration: none; color: var(--texto); font-size: .95rem; font-weight: 500; }
 .menu a:hover, .menu a[aria-current='page'] { color: var(--ouro); }
+.menu a.menu-assinar { background: var(--ouro); color: var(--branco); padding: 7px 16px; border-radius: 999px; font-weight: 600; }
+.menu a.menu-assinar:hover { background: #966b22; color: var(--branco); }
 .menu-botao { display: none; background: none; border: 0; font-size: 1.6rem; color: var(--tinta); cursor: pointer; padding: 6px; }
 @media (max-width: 1000px) {
   .menu-botao { display: block; }

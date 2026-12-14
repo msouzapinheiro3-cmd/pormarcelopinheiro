@@ -35,7 +35,7 @@ export const LINKS = {
 // Página /inscrever: endereço do formulário da ferramenta de e-mail
 // (MailerLite, Brevo etc.). Vazio = o botão leva à newsletter do LinkedIn.
 export const INSCRICAO = {
-  formAction: '',
+  formAction: 'https://assets.mailerlite.com/jsonp/2867581/forms/206825231112734583/subscribe',
 };
 
 // Programa de Associados da Amazon (associados.amazon.com.br).
