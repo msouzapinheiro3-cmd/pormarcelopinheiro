@@ -1,0 +1,109 @@
+---
+import Base from '../layouts/Base.astro';
+import { LINKS, INSCRICAO } from '../config';
+import { url } from '../lib/util';
+const linkedin = LINKS.newsletterLinkedin;
+const temForm = INSCRICAO.formAction.trim() !== '';
+---
+<Base titulo="Inscreva-se" descricao="Toda semana, uma leitura curta que transforma tendências de negócios em uma decisão prática para o empresário. Gratuito.">
+  <section class="secao insc-hero">
+    <div class="container insc-grid">
+      <div>
+        <span class="sobretitulo">Newsletter gratuita · toda semana</span>
+        <h1>Gestão que vira decisão</h1>
+        <p class="lead">Uma leitura curta que transforma tendências e notícias de negócios em uma ação prática para você aplicar na sua empresa já na segunda-feira.</p>
+        <ul class="insc-lista">
+          <li><strong>5 minutos de leitura</strong> com o tema que importa na semana</li>
+          <li><strong>O "e daí?" para o seu negócio:</strong> impacto em vendas, equipe, caixa e posicionamento</li>
+          <li><strong>Um exercício guiado</strong> por um eixo do Método A.R.R.O.C.H.A.®</li>
+          <li><strong>Uma indicação</strong> de livro, podcast ou ferramenta que vale seu tempo</li>
+        </ul>
+      </div>
+
+      <div class="insc-form card">
+        <h2>Receba a próxima edição</h2>
+        <form method="post" action={temForm ? INSCRICAO.formAction : linkedin} target={temForm ? undefined : '_blank'} id="form-insc">
+          <label>Nome<input name="fields[name]" type="text" autocomplete="given-name" required placeholder="Seu nome" /></label>
+          <label>E-mail<input name="fields[email]" type="email" autocomplete="email" required placeholder="voce@empresa.com.br" /></label>
+          <label>Você é
+            <select name="fields[perfil]" required>
+              <option value="" disabled selected>Selecione</option>
+              <option>Empresário(a) / sócio(a)</option>
+              <option>Executivo(a) / diretor(a)</option>
+              <option>Gestor(a) / líder de equipe</option>
+              <option>Profissional em transição para liderança</option>
+            </select>
+          </label>
+          <button class="btn btn-ouro insc-botao" type="submit">Quero receber gratuitamente</button>
+          <p class="insc-garantia">Gratuito. Sem spam. Você cancela com um clique.</p>
+        </form>
+        <p class="insc-alt">Prefere ler no LinkedIn? <a href={linkedin} target="_blank" rel="noopener">Assine por lá</a>.</p>
+      </div>
+    </div>
+  </section>
+
+  <section class="secao secao-alt">
+    <div class="container insc-autor">
+      <img src={url('imagens/marcelo-retrato.jpg')} alt="Marcelo Pinheiro" width="400" height="500" loading="lazy" />
+      <div>
+        <span class="sobretitulo">Quem escreve</span>
+        <blockquote>“Informação o empresário já tem de sobra. O que falta é tempo para transformar o que acontece no mercado em decisão. É isso que eu entrego toda semana.”</blockquote>
+        <p><strong>Marcelo Pinheiro</strong>, mentor de empresários, consultor, professor universitário e palestrante, com mais de 25 anos em liderança, estratégia e desenvolvimento de negócios.</p>
+        <div class="insc-selos">
+          <span>Criador do Método A.R.R.O.C.H.A.®</span>
+          <span>Coautor de <em>Influência</em> e <em>A Máquina do Tempo</em> (Guinness)</span>
+          <span>Fundador do Estratégos Clube Premium</span>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <section class="secao">
+    <div class="container estreito">
+      <h2 style="text-align:center">O que muda em relação ao conteúdo comum de gestão</h2>
+      <div class="insc-compara">
+        <div class="card">
+          <h3>Conteúdo comum</h3>
+          <ul><li>Motivação genérica</li><li>Teoria sem contexto</li><li>Notícia solta, sem ligação com a sua empresa</li></ul>
+        </div>
+        <div class="card insc-nosso">
+          <h3>Esta newsletter</h3>
+          <ul><li><strong>O fato:</strong> o que está acontecendo</li><li><strong>O impacto:</strong> o que muda no seu negócio</li><li><strong>A decisão:</strong> o próximo passo para você e sua equipe</li></ul>
+        </div>
+      </div>
+      <p style="text-align:center;margin-top:32px"><a class="btn btn-ouro" href="#form-insc">Quero a próxima edição</a></p>
+    </div>
+  </section>
+</Base>
+
+<style>
+  .insc-hero { background: var(--tinta); color: #dfe5ef; }
+  .insc-hero h1 { color: var(--branco); }
+  .insc-hero .lead { color: #c4cddb; }
+  .insc-grid { display: grid; grid-template-columns: 1.2fr 1fr; gap: 48px; align-items: center; }
+  .insc-lista { list-style: none; padding: 0; margin: 24px 0 0; display: grid; gap: 12px; }
+  .insc-lista li { padding-left: 28px; position: relative; }
+  .insc-lista li::before { content: '✓'; position: absolute; left: 0; color: var(--ouro-claro); font-weight: 700; }
+  .insc-lista strong { color: var(--branco); }
+  .insc-form { color: var(--texto); }
+  .insc-form:hover { transform: none; }
+  .insc-form h2 { margin: 0 0 8px; font-size: 1.4rem; }
+  .insc-form form { display: grid; gap: 14px; }
+  .insc-form label { display: grid; gap: 6px; font-size: .85rem; font-weight: 600; color: var(--tinta); }
+  .insc-form input, .insc-form select { font: inherit; font-weight: 400; padding: 12px 14px; border: 1px solid var(--linha); border-radius: 10px; background: #fff; width: 100%; box-sizing: border-box; }
+  .insc-botao { justify-content: center; width: 100%; padding: 14px; font-size: 1rem; }
+  .insc-garantia, .insc-alt { font-size: .8rem; color: var(--texto-2); margin: 0; text-align: center; }
+  .insc-autor { display: grid; grid-template-columns: 260px 1fr; gap: 40px; align-items: center; }
+  .insc-autor img { width: 100%; height: auto; border-radius: 16px; }
+  .insc-autor blockquote { font-family: 'Fraunces', serif; font-size: 1.35rem; line-height: 1.4; margin: 12px 0 16px; color: var(--tinta); }
+  .insc-selos { display: flex; flex-wrap: wrap; gap: 8px; }
+  .insc-selos span { font-size: .78rem; border: 1px solid var(--ouro-claro); color: var(--tinta); padding: 5px 12px; border-radius: 999px; }
+  .insc-compara { display: grid; grid-template-columns: 1fr 1fr; gap: 20px; margin-top: 24px; }
+  .insc-compara .card:hover { transform: none; }
+  .insc-compara ul { margin: 0; padding-left: 18px; display: grid; gap: 8px; }
+  .insc-nosso { border-color: var(--ouro); border-width: 2px; }
+  @media (max-width: 860px) {
+    .insc-grid, .insc-autor, .insc-compara { grid-template-columns: 1fr; }
+    .insc-autor img { max-width: 220px; }
+  }
+</style>

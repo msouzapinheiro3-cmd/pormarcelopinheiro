@@ -32,6 +32,12 @@ export const LINKS = {
   estrategosClube: '#',
 };
 
+// Página /inscrever: endereço do formulário da ferramenta de e-mail
+// (MailerLite, Brevo etc.). Vazio = o botão leva à newsletter do LinkedIn.
+export const INSCRICAO = {
+  formAction: '',
+};
+
 // Programa de Associados da Amazon (associados.amazon.com.br).
 // Cole aqui a sua "ID de rastreamento" (termina em -20). Enquanto estiver vazio,
 // os links levam à Amazon normalmente, mas sem gerar comissão.
