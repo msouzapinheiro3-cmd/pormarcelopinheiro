@@ -1,6 +1,6 @@
 ---
 import Base from '../layouts/Base.astro';
-import { EIXOS, ATUACAO, PARA_QUEM } from '../data/metodo';
+import { EIXOS, EIXOS_CARREIRA, ATUACAO, PARA_QUEM } from '../data/metodo';
 import { LINKS, SITE } from '../config';
 import { url } from '../lib/util';
 ---
@@ -55,6 +55,18 @@ import { url } from '../lib/util';
     </div>
   </section>
 
+  <section class="secao" id="carreira">
+    <div class="container estreito">
+      <span class="sobretitulo">Duas aplicações, um método</span>
+      <h2>O A.R.R.O.C.H.A.® também se aplica à carreira</h2>
+      <p class="lead">Os sete eixos acima são a aplicação do método para <strong style="color:var(--tinta)">negócios</strong>. No livro <em>Influência</em> (org. Joel Jota), Marcelo apresenta a aplicação para <strong style="color:var(--tinta)">carreira</strong>: o caminho para o profissional ser lembrado com confiança pelo que representa.</p>
+      <ol class="carreira-etapas">
+        {EIXOS_CARREIRA.map((e) => <li><span class="letra">{e.letra}</span>{e.nome}</li>)}
+      </ol>
+      <p style="margin-top:20px; font-size:.95rem; color:var(--texto-2)">A lógica é a mesma, da consciência à execução. Muda o foco: na empresa, a gestão e o crescimento; na carreira, o posicionamento e a influência. <a href={url('leituras')}>Conheça o livro na estante</a>.</p>
+    </div>
+  </section>
+
   <section class="secao">
     <div class="container estreito" style="text-align:center">
       <p class="lead">Método criado por <strong style="color:var(--tinta)">{SITE.nome}</strong>, mentor para empresários e negócios.</p>
@@ -62,3 +74,9 @@ import { url } from '../lib/util';
     </div>
   </section>
 </Base>
+
+<style>
+  .carreira-etapas { list-style: none; padding: 0; margin: 24px 0 0; display: grid; grid-template-columns: repeat(auto-fill, minmax(220px, 1fr)); gap: 10px; }
+  .carreira-etapas li { display: flex; align-items: center; gap: 12px; background: var(--branco); border: 1px solid var(--linha); border-radius: 12px; padding: 12px 14px; font-weight: 500; color: var(--tinta); }
+  .carreira-etapas .letra { flex: none; width: 34px; height: 34px; border-radius: 50%; display: grid; place-items: center; background: var(--tinta); color: var(--ouro-claro); font-family: 'Fraunces', serif; font-weight: 700; }
+</style>

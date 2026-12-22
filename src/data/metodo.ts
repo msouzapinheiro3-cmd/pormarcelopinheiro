@@ -18,3 +18,15 @@ export const PARA_QUEM = [
   'Empresa familiar entrando em sucessão.',
   'Gestor recém-promovido a diretor ou C-level.',
 ];
+
+// Aplicação do método para CARREIRA, apresentada no capítulo de Marcelo
+// no livro "Influência" (org. Joel Jota). A versão principal do blog (EIXOS) é a de NEGÓCIOS.
+export const EIXOS_CARREIRA = [
+  { letra: 'A', nome: 'Autoconhecimento' },
+  { letra: 'R', nome: 'Reconhecimento de valor' },
+  { letra: 'R', nome: 'Roteiro de carreira' },
+  { letra: 'O', nome: 'Organização da presença' },
+  { letra: 'C', nome: 'Comunicação estratégica' },
+  { letra: 'H', nome: 'Habilidades de influência' },
+  { letra: 'A', nome: 'Ação com consistência' },
+];
