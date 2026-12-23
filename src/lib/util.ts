@@ -23,3 +23,19 @@ export function tempoLeitura(texto = ''): string {
 export function linkAtivo(href: string): boolean {
   return href !== '#' && href.trim() !== '';
 }
+
+// Rodízio semanal: número da semana (muda toda segunda-feira, horário de Brasília).
+export function semanaAtual(data = new Date()): number {
+  const brt = new Date(data.getTime() - 3 * 3600 * 1000);
+  const dias = Math.floor(brt.getTime() / 86400000) + 3; // 01/01/1970 foi quinta-feira
+  return Math.floor(dias / 7);
+}
+
+// Embaralha de forma previsível: a mesma semana gera sempre a mesma ordem.
+export function embaralharDaSemana<T>(itens: T[], extra = 0): T[] {
+  let s = (semanaAtual() * 2654435761 + extra * 97) >>> 0;
+  const rand = () => { s = (s * 1664525 + 1013904223) >>> 0; return s / 4294967296; };
+  const a = [...itens];
+  for (let i = a.length - 1; i > 0; i--) { const j = Math.floor(rand() * (i + 1)); [a[i], a[j]] = [a[j], a[i]]; }
+  return a;
+}

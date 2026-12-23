@@ -4,10 +4,13 @@ import Livro from '../components/Livro.astro';
 import { getCollection } from 'astro:content';
 import { linkAmazon, AVISO_AFILIADO } from '../lib/amazon';
 import { CATEGORIAS_LEITURA } from '../config';
+import { embaralharDaSemana } from '../lib/util';
 const todos = (await getCollection('leituras')).sort((a, b) => a.data.ordem - b.data.ordem);
 const destaques = todos.filter((l) => l.data.destaque);
 const leituras = todos.filter((l) => !l.data.destaque);
-const secoes = CATEGORIAS_LEITURA.map((c) => ({ ...c, livros: leituras.filter((l) => l.data.categoria === c.id) })).filter((c) => c.livros.length);
+// Rodízio semanal: a ordem dentro de cada categoria e a "leitura da semana" mudam toda segunda-feira.
+const daSemana = embaralharDaSemana(leituras, 7)[0];
+const secoes = CATEGORIAS_LEITURA.map((c, i) => ({ ...c, livros: embaralharDaSemana(leituras.filter((l) => l.data.categoria === c.id), i) })).filter((c) => c.livros.length);
 ---
 <Base titulo="Leituras recomendadas" descricao="Livros que Marcelo Pinheiro leu e recomenda sobre estratégia, gestão, liderança, vendas e alta performance.">
   <section class="secao">
@@ -30,6 +33,13 @@ const secoes = CATEGORIAS_LEITURA.map((c) => ({ ...c, livros: leituras.filter((l
           </div>
         </div>
       ))}
+      {daSemana && (
+        <div class="leitura-semana">
+          <span class="sobretitulo">Leitura da semana</span>
+          <div class="grade grade-2" style="margin-top:12px"><Livro livro={daSemana} /></div>
+        </div>
+      )}
+
       <h2 style="margin-top:48px">Livros que recomendo</h2>
       <nav class="estante-filtros" aria-label="Categorias da estante">
         {secoes.map((c) => <a href={`#${c.id}`}>{c.nome} <span>{c.livros.length}</span></a>)}
@@ -52,6 +62,8 @@ const secoes = CATEGORIAS_LEITURA.map((c) => ({ ...c, livros: leituras.filter((l
   .estante-filtros a { text-decoration: none; font-size: .88rem; font-weight: 500; color: var(--tinta); border: 1px solid var(--linha); background: var(--branco); padding: 7px 14px; border-radius: 999px; }
   .estante-filtros a:hover { border-color: var(--ouro); color: var(--ouro); }
   .estante-filtros span { color: var(--ouro); font-weight: 700; margin-left: 4px; }
+  .leitura-semana { margin-top: 48px; padding: 24px; border-radius: 16px; background: var(--tinta); }
+  .leitura-semana .sobretitulo { color: var(--ouro-claro); }
   .estante-secao { margin-top: 36px; scroll-margin-top: 90px; }
   .estante-secao h3 { font-size: 1.3rem; margin: 0 0 16px; padding-bottom: 10px; border-bottom: 2px solid var(--ouro-claro); }
 </style>

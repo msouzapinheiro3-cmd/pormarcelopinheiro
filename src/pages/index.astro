@@ -7,14 +7,15 @@ import Livro from '../components/Livro.astro';
 import { getCollection } from 'astro:content';
 import { artigosPublicados } from '../lib/artigos';
 import { SITE, CATEGORIAS } from '../config';
-import { url } from '../lib/util';
+import { url, embaralharDaSemana } from '../lib/util';
 import { LINKS } from '../config';
 
 const artigos = await artigosPublicados();
 const destaque = artigos.find((a) => a.data.destaque) ?? artigos[0];
 const recentes = artigos.filter((a) => a.id !== destaque?.id).slice(0, 4);
 const todasLeituras = (await getCollection('leituras')).sort((a, b) => a.data.ordem - b.data.ordem);
-const leituras = [...todasLeituras.filter((l) => l.data.destaque), ...todasLeituras.filter((l) => !l.data.destaque)].slice(0, 3);
+// Rodízio semanal: um livro de coautoria + dois recomendados, trocando toda segunda-feira.
+const leituras = [...embaralharDaSemana(todasLeituras.filter((l) => l.data.destaque), 1).slice(0, 1), ...embaralharDaSemana(todasLeituras.filter((l) => !l.data.destaque), 2).slice(0, 2)];
 const podcasts = (await getCollection('podcasts')).slice(0, 2);
 ---
 <Base>
