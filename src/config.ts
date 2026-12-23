@@ -65,3 +65,10 @@ export const MENU = [
   { href: 'a-proxima-jogada', label: 'A Próxima Jogada' },
   { href: 'sobre', label: 'Sobre' },
 ];
+
+// Seções da página de Leituras, na ordem em que aparecem.
+export const CATEGORIAS_LEITURA = [
+  { id: 'gestao', nome: 'Gestão, estratégia e liderança' },
+  { id: 'vendas', nome: 'Vendas e consultoria' },
+  { id: 'desenvolvimento', nome: 'Desenvolvimento pessoal e alta performance' },
+] as const;

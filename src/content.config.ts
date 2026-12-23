@@ -30,6 +30,8 @@ const leituras = defineCollection({
     capa: z.string().optional(),
     destaque: z.boolean().default(false),
     ordem: z.number().default(999),
+    // Seção da estante: gestao | vendas | desenvolvimento (ver CATEGORIAS_LEITURA em src/config.ts)
+    categoria: z.enum(['gestao', 'vendas', 'desenvolvimento']).default('desenvolvimento'),
     nota: z.string().optional(),
     link: z.string().optional(),
   }),

@@ -7,6 +7,7 @@
 #  sem ele, o link abre a busca da Amazon pelo título e autor.
 #  "capa": endereço da imagem da capa (opcional). "destaque: true" coloca
 #  o livro em destaque no topo da página. "ordem" define a posição na lista.
+#  "categoria": seção da estante: gestao, vendas ou desenvolvimento.
 # =====================================================================
 
 
@@ -23,6 +24,7 @@
 
 - id: descubra-seus-pontos-fortes
   ordem: 3
+  categoria: gestao
   asin: "854310775X"
   capa: "https://m.media-amazon.com/images/I/613mYWSLMXL._SL500_.jpg"
   titulo: "Descubra seus Pontos Fortes 2.0"
@@ -32,6 +34,7 @@
 
 - id: ferramentas-dos-titas
   ordem: 4
+  categoria: desenvolvimento
   asin: "6555604301"
   capa: "https://m.media-amazon.com/images/I/51ku56ZdtTL._SL500_.jpg"
   titulo: "Ferramentas dos Titãs"
@@ -41,6 +44,7 @@
 
 - id: habitos-atomicos
   ordem: 5
+  categoria: desenvolvimento
   asin: "8550807567"
   capa: "https://m.media-amazon.com/images/I/81eT2pjx4jL._SL500_.jpg"
   titulo: "Hábitos Atômicos"
@@ -50,6 +54,7 @@
 
 - id: diario-estoico
   ordem: 6
+  categoria: desenvolvimento
   asin: "6555605553"
   capa: "https://m.media-amazon.com/images/I/71DMS2JCTXL._SL500_.jpg"
   titulo: "Diário Estoico"
@@ -59,6 +64,7 @@
 
 - id: 10x-mais-facil-que-2x
   ordem: 7
+  categoria: gestao
   asin: "6555649941"
   capa: "https://m.media-amazon.com/images/I/716iDEnpALL._SL500_.jpg"
   titulo: "10x é Mais Fácil que 2x"
@@ -68,6 +74,7 @@
 
 - id: outlive
   ordem: 8
+  categoria: desenvolvimento
   asin: "6555606150"
   capa: "https://m.media-amazon.com/images/I/51s+m-zCqCL._SL500_.jpg"
   titulo: "Outlive"
@@ -77,6 +84,7 @@
 
 - id: biblia-de-vendas
   ordem: 9
+  categoria: vendas
   asin: "8550823376"
   capa: "https://m.media-amazon.com/images/I/51fq8QUC3RL._SL500_.jpg"
   titulo: "A Bíblia de Vendas"
@@ -86,6 +94,7 @@
 
 - id: o-conselheiro-confiavel
   ordem: 10
+  categoria: vendas
   asin: "6555207310"
   capa: "https://m.media-amazon.com/images/I/612sH+3pWhL._SL500_.jpg"
   titulo: "O Conselheiro Confiável"
@@ -95,6 +104,7 @@
 
 - id: as-16-leis-do-sucesso
   ordem: 11
+  categoria: desenvolvimento
   asin: "8562409960"
   capa: "https://m.media-amazon.com/images/I/71ZB2soKVgL._SL500_.jpg"
   titulo: "As 16 Leis do Sucesso"
